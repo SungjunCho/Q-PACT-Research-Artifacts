@@ -1,10 +1,13 @@
 cff-version: 1.2.0
 title: "Q-PACT Research Artifacts: Experimental Results, Catalogs, and Analysis Scripts"
-message: "Upload staging package. Not published. No DOI is claimed."
+message: "If you use these artifacts, please cite this package. The Zenodo DOI will be added at deposit."
 type: dataset
 authors:
-  - name: "Sung-Jun Cho"
+  - family-names: "Cho"
+    given-names: "Sung-Jun"
 version: "0.23-upload-staging"
+repository-code: "https://github.com/SungjunCho/Q-PACT-Research-Artifacts"
+license: CC-BY-4.0
 keywords:
   - Post-Quantum Cryptography
   - Transaction Authorization
