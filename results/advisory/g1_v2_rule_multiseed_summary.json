@@ -1,0 +1,78 @@
+{
+  "seeds": [
+    20261212,
+    20261213,
+    20261214,
+    20261215,
+    20261216
+  ],
+  "selected_rules": [
+    {
+      "a": 2,
+      "b": 1,
+      "d": 0,
+      "val_recall": 0.8181818181818182,
+      "val_friction": 0.32460720640729374,
+      "v1_B3_val_friction_budget": 0.47330873682279845
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "d": 0,
+      "val_recall": 0.8076923076923077,
+      "val_friction": 0.319851257693619,
+      "v1_B3_val_friction_budget": 0.4716035787586693
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "d": 0,
+      "val_recall": 0.9411764705882353,
+      "val_friction": 0.32083673467759244,
+      "v1_B3_val_friction_budget": 0.4727102469635272
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "d": 0,
+      "val_recall": 0.9142857142857143,
+      "val_friction": 0.2680615168095702,
+      "v1_B3_val_friction_budget": 0.4735067100341649
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "d": 0,
+      "val_recall": 0.8260869565217391,
+      "val_friction": 0.31847944563088953,
+      "v1_B3_val_friction_budget": 0.46985641725971317
+    }
+  ],
+  "aggregate_test": {
+    "v2_rule": {
+      "recall_mean": 0.8959860063308339,
+      "recall_std": 0.028322301578163973,
+      "friction_mean": 0.31070841009563444,
+      "friction_std": 0.021632763371722305
+    },
+    "v1_B3_rule": {
+      "recall_mean": 0.9105748657472794,
+      "recall_std": 0.028978728529066005,
+      "friction_mean": 0.47251342042884803,
+      "friction_std": 0.0003856186256622956
+    },
+    "RBA_matched_v2": {
+      "recall_mean": 0.6380563242632208,
+      "recall_std": 0.06281577217934647,
+      "friction_mean": 0.310565994760436,
+      "friction_std": 0.02166400590408936
+    },
+    "ML_matched_v2": {
+      "recall_mean": 0.9125921332817886,
+      "recall_std": 0.04859083019749444,
+      "friction_mean": 0.3105776431966487,
+      "friction_std": 0.021574634477833927
+    }
+  },
+  "note": "v2 is post-hoc (designed after v1 test results were observed); selection used validation only."
+}

@@ -1,0 +1,847 @@
+{
+  "experiment_id": "E_MULTI_APPROVAL_B2_B3",
+  "generated_at": "2026-12-19T12:45:38.800967+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14"
+  },
+  "n_approvals": 8,
+  "repeats": [
+    {
+      "repeat": 0,
+      "runs": [
+        {
+          "mode": "B2",
+          "condition": "M1",
+          "n_approvals": 8,
+          "commits": 0,
+          "revokes": 8,
+          "expected_commits": 0,
+          "expected_revokes": 8,
+          "contract_match": true,
+          "rows": [
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            }
+          ]
+        },
+        {
+          "mode": "B2",
+          "condition": "M2",
+          "n_approvals": 8,
+          "commits": 0,
+          "revokes": 8,
+          "expected_commits": 0,
+          "expected_revokes": 8,
+          "contract_match": true,
+          "rows": [
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            }
+          ]
+        },
+        {
+          "mode": "B3",
+          "condition": "M1",
+          "n_approvals": 8,
+          "commits": 8,
+          "revokes": 0,
+          "expected_commits": 8,
+          "expected_revokes": 0,
+          "contract_match": true,
+          "rows": [
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            }
+          ]
+        },
+        {
+          "mode": "B3",
+          "condition": "M2",
+          "n_approvals": 8,
+          "commits": 0,
+          "revokes": 8,
+          "expected_commits": 0,
+          "expected_revokes": 8,
+          "contract_match": true,
+          "rows": [
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "runs": [
+        {
+          "mode": "B2",
+          "condition": "M1",
+          "n_approvals": 8,
+          "commits": 0,
+          "revokes": 8,
+          "expected_commits": 0,
+          "expected_revokes": 8,
+          "contract_match": true,
+          "rows": [
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            }
+          ]
+        },
+        {
+          "mode": "B2",
+          "condition": "M2",
+          "n_approvals": 8,
+          "commits": 0,
+          "revokes": 8,
+          "expected_commits": 0,
+          "expected_revokes": 8,
+          "contract_match": true,
+          "rows": [
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            }
+          ]
+        },
+        {
+          "mode": "B3",
+          "condition": "M1",
+          "n_approvals": 8,
+          "commits": 8,
+          "revokes": 0,
+          "expected_commits": 8,
+          "expected_revokes": 0,
+          "contract_match": true,
+          "rows": [
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            }
+          ]
+        },
+        {
+          "mode": "B3",
+          "condition": "M2",
+          "n_approvals": 8,
+          "commits": 0,
+          "revokes": 8,
+          "expected_commits": 0,
+          "expected_revokes": 8,
+          "contract_match": true,
+          "rows": [
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "runs": [
+        {
+          "mode": "B2",
+          "condition": "M1",
+          "n_approvals": 8,
+          "commits": 0,
+          "revokes": 8,
+          "expected_commits": 0,
+          "expected_revokes": 8,
+          "contract_match": true,
+          "rows": [
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            }
+          ]
+        },
+        {
+          "mode": "B2",
+          "condition": "M2",
+          "n_approvals": 8,
+          "commits": 0,
+          "revokes": 8,
+          "expected_commits": 0,
+          "expected_revokes": 8,
+          "contract_match": true,
+          "rows": [
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "B2_GLOBAL_REVOKE_ON_RISK_CHANGE",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            }
+          ]
+        },
+        {
+          "mode": "B3",
+          "condition": "M1",
+          "n_approvals": 8,
+          "commits": 8,
+          "revokes": 0,
+          "expected_commits": 8,
+          "expected_revokes": 0,
+          "contract_match": true,
+          "rows": [
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            },
+            {
+              "http_status": 200,
+              "reason_code": null,
+              "ledger_delta": 2,
+              "approval_status": "COMMITTED",
+              "committed": true
+            }
+          ]
+        },
+        {
+          "mode": "B3",
+          "condition": "M2",
+          "n_approvals": 8,
+          "commits": 0,
+          "revokes": 8,
+          "expected_commits": 0,
+          "expected_revokes": 8,
+          "contract_match": true,
+          "rows": [
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            },
+            {
+              "http_status": 409,
+              "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+              "ledger_delta": 0,
+              "approval_status": "REVOKED",
+              "committed": false
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Eight approvals are VERIFIED before one risk event is ingested.",
+    "M1 unrelated HIGH; M2 relevant TRANSFER HIGH.",
+    "Theoretical impact-scope percentages are not used."
+  ]
+}

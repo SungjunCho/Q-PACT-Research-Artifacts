@@ -1,0 +1,224 @@
+{
+  "experiment_id": "E5_PROTOCOL_MUTATION",
+  "generated_at": "2026-12-19T16:46:32.532962+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14",
+    "accounts": "synthetic",
+    "mode": "B3 except M10 uses B5"
+  },
+  "mutations": [
+    {
+      "id": "M01",
+      "target": "intent ownership",
+      "detector": "P05",
+      "original_pass": true,
+      "mutant_pass": false,
+      "detected": true,
+      "original": {
+        "http_status": 403,
+        "reason_code": "INTENT_OWNER_MISMATCH",
+        "ledger_delta": 0,
+        "contract_match": true
+      },
+      "mutant": {
+        "http_status": 200,
+        "reason_code": null,
+        "ledger_delta": 0,
+        "contract_match": false
+      }
+    },
+    {
+      "id": "M02",
+      "target": "Content-Digest",
+      "detector": "P03",
+      "original_pass": true,
+      "mutant_pass": false,
+      "detected": true,
+      "original": {
+        "http_status": 400,
+        "reason_code": "CONTENT_DIGEST_MISMATCH",
+        "ledger_delta": 0,
+        "contract_match": true
+      },
+      "mutant": {
+        "http_status": 401,
+        "reason_code": "MLDSA_SIGNATURE_INVALID",
+        "ledger_delta": 0,
+        "contract_match": false
+      }
+    },
+    {
+      "id": "M03",
+      "target": "cross-session verify",
+      "detector": "P35",
+      "original_pass": true,
+      "mutant_pass": false,
+      "detected": true,
+      "original": {
+        "http_status": 403,
+        "reason_code": "CROSS_SESSION_APPROVAL_REUSE",
+        "ledger_delta": 0,
+        "contract_match": true
+      },
+      "mutant": {
+        "http_status": 200,
+        "reason_code": null,
+        "ledger_delta": 0,
+        "contract_match": false
+      }
+    },
+    {
+      "id": "M04",
+      "target": "approval expiry",
+      "detector": "P16",
+      "original_pass": true,
+      "mutant_pass": false,
+      "detected": true,
+      "original": {
+        "http_status": 410,
+        "reason_code": "APPROVAL_EXPIRED",
+        "ledger_delta": 0,
+        "contract_match": true
+      },
+      "mutant": {
+        "http_status": 200,
+        "reason_code": null,
+        "ledger_delta": 0,
+        "contract_match": false
+      }
+    },
+    {
+      "id": "M05",
+      "target": "Risk Epoch revalidation",
+      "detector": "P113",
+      "original_pass": true,
+      "mutant_pass": false,
+      "detected": true,
+      "original": {
+        "http_status": 409,
+        "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+        "ledger_delta": 0,
+        "contract_match": true
+      },
+      "mutant": {
+        "http_status": 200,
+        "reason_code": null,
+        "ledger_delta": 2,
+        "contract_match": false
+      }
+    },
+    {
+      "id": "M06",
+      "target": "Impact Scope always disjoint",
+      "detector": "P101",
+      "original_pass": true,
+      "mutant_pass": false,
+      "detected": true,
+      "original": {
+        "http_status": 409,
+        "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+        "ledger_delta": 0,
+        "contract_match": true
+      },
+      "mutant": {
+        "http_status": 200,
+        "reason_code": null,
+        "ledger_delta": 2,
+        "contract_match": false
+      }
+    },
+    {
+      "id": "M07",
+      "target": "Impact Scope always intersects",
+      "detector": "P102",
+      "original_pass": true,
+      "mutant_pass": false,
+      "detected": true,
+      "original": {
+        "http_status": 200,
+        "reason_code": null,
+        "ledger_delta": 2,
+        "contract_match": true
+      },
+      "mutant": {
+        "http_status": 409,
+        "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+        "ledger_delta": 0,
+        "contract_match": false
+      }
+    },
+    {
+      "id": "M08",
+      "target": "execute idempotency",
+      "detector": "P86",
+      "original_pass": true,
+      "mutant_pass": false,
+      "detected": true,
+      "original": {
+        "http_status": 200,
+        "reason_code": null,
+        "ledger_delta": 0,
+        "contract_match": true
+      },
+      "mutant": {
+        "http_status": 409,
+        "reason_code": "APPROVAL_STATUS_COMMITTED",
+        "ledger_delta": 0,
+        "contract_match": false
+      }
+    },
+    {
+      "id": "M09",
+      "target": "insufficient-funds atomicity",
+      "detector": "P123",
+      "original_pass": true,
+      "mutant_pass": false,
+      "detected": true,
+      "original": {
+        "http_status": 409,
+        "reason_code": "INSUFFICIENT_FUNDS",
+        "ledger_delta": 0,
+        "contract_match": true
+      },
+      "mutant": {
+        "http_status": 200,
+        "reason_code": null,
+        "ledger_delta": 2,
+        "contract_match": false
+      }
+    },
+    {
+      "id": "M10",
+      "target": "ML advisory tighten-only",
+      "detector": "B5-related-HIGH",
+      "original_pass": true,
+      "mutant_pass": true,
+      "detected": false,
+      "original": {
+        "http_status": 409,
+        "reason_code": null,
+        "ledger_delta": 0,
+        "contract_match": true
+      },
+      "mutant": {
+        "http_status": 409,
+        "reason_code": null,
+        "ledger_delta": 0,
+        "contract_match": true
+      }
+    }
+  ],
+  "summary": {
+    "n": 10,
+    "killed": 9,
+    "equivalent_excluded": 0,
+    "mutation_score": 90.0
+  },
+  "notes": [
+    "Mutations exist only in this laboratory process.",
+    "Checked-in engine files were not modified.",
+    "The score is a measured laboratory value.",
+    "M10 uses a B5 related-HIGH detector. In the current gate, related HIGH returns REVOKE before the ML advisory layer."
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "protocol": "docs/05_G1_FOLLOWUP_PROTOCOL.md",
+  "dataset_sha256": "CA1D974E97AEBFB30878A613F4CA5C793860A98BA2ACB5185C9BC610D7432A33",
+  "exploratory_seeds_excluded": [
+    20261212,
+    20261213,
+    20261214,
+    20261215,
+    20261216
+  ],
+  "confirm_seeds": [
+    20261217,
+    20261218,
+    20261219,
+    20261220,
+    20261221
+  ],
+  "frozen_modal_rule": {
+    "a": 2,
+    "b": 2,
+    "d": 0
+  },
+  "selected_rules": [
+    {
+      "a": 2,
+      "b": 1,
+      "d": 0,
+      "val_recall": 0.9,
+      "val_friction": 0.32407851619842243,
+      "v1_B3_val_friction_budget": 0.47224372387648705
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "d": 0,
+      "val_recall": 0.8214285714285714,
+      "val_friction": 0.32018848683333606,
+      "v1_B3_val_friction_budget": 0.4727827670545132
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "d": 0,
+      "val_recall": 0.9,
+      "val_friction": 0.2665295522727426,
+      "v1_B3_val_friction_budget": 0.4713822728897097
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "d": 0,
+      "val_recall": 0.8,
+      "val_friction": 0.32108812080611954,
+      "v1_B3_val_friction_budget": 0.47299184903707464
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "d": 0,
+      "val_recall": 0.9,
+      "val_friction": 0.3237199013750714,
+      "v1_B3_val_friction_budget": 0.47225934656200264
+    }
+  ],
+  "test_ato_n": [
+    27,
+    31,
+    23,
+    19,
+    24
+  ],
+  "aggregate_test": {
+    "v2_rule": {
+      "recall_mean": 0.807264557685315,
+      "recall_std": 0.09949323403623694,
+      "friction_mean": 0.31122658573788514,
+      "friction_std": 0.021955022694435933
+    },
+    "frozen_rule": {
+      "recall_mean": 0.807264557685315,
+      "recall_std": 0.09949323403623694,
+      "friction_mean": 0.3204829030747057,
+      "friction_std": 0.00017739264757387992
+    },
+    "v1_B3_rule": {
+      "recall_mean": 0.815960209859228,
+      "recall_std": 0.0949548304091739,
+      "friction_mean": 0.472333329109264,
+      "friction_std": 0.000562999879087159
+    },
+    "RBA_matched_v2": {
+      "recall_mean": 0.6775257744642109,
+      "recall_std": 0.08455569865142079,
+      "friction_mean": 0.31101541330280175,
+      "friction_std": 0.02181142322939607
+    },
+    "ML_matched_v2": {
+      "recall_mean": 0.8494562825171077,
+      "recall_std": 0.06938852242937407,
+      "friction_mean": 0.3114750254309101,
+      "friction_std": 0.021913463672659447
+    },
+    "RBA_matched_frozen": {
+      "recall_mean": 0.6559463759914045,
+      "recall_std": 0.13084214526933258,
+      "friction_mean": 0.32025443168551476,
+      "friction_std": 0.0009495643851476288
+    },
+    "ML_matched_frozen": {
+      "recall_mean": 0.8668475868649338,
+      "recall_std": 0.046767254803349534,
+      "friction_mean": 0.32073678094029184,
+      "friction_std": 0.0004708834586248166
+    }
+  },
+  "note": "Confirmation on unused user-disjoint splits of the same synthesized RBA release. Not a new dataset, not original RBA software, and not transaction-commit revalidation."
+}

@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+title: "Q-PACT Research Artifacts: Experimental Results, Catalogs, and Analysis Scripts"
+message: "Upload staging package. Not published. No DOI is claimed."
+type: dataset
+authors:
+  - name: "Sung-Jun Cho"
+version: "0.23-upload-staging"
+keywords:
+  - Post-Quantum Cryptography
+  - Transaction Authorization
+  - Risk Epoch
+  - Impact Scope
+  - Selective Revalidation

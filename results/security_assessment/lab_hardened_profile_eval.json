@@ -1,0 +1,76 @@
+{
+  "experiment_id": "E5_HARDENED_PROFILE_LAB",
+  "generated_at": "2026-12-19T16:45:46.946722+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14",
+    "mode": "B3",
+    "accounts": "synthetic",
+    "profile": "lab-hardened"
+  },
+  "development_defaults": {
+    "qpact_rate_limit_enabled": false,
+    "qpact_require_tls_proxy_header": false,
+    "qpact_expose_api_docs": true,
+    "qpact_require_json_content_type": false
+  },
+  "hardened_overrides": {
+    "qpact_rate_limit_enabled": true,
+    "qpact_rate_limit_rpm": 3,
+    "qpact_require_tls_proxy_header": true,
+    "qpact_expose_api_docs": false,
+    "qpact_require_json_content_type": true
+  },
+  "cases": [
+    {
+      "case_id": "H04",
+      "http_status": 426,
+      "reason_code": null,
+      "expected_status": 426,
+      "contract_match": true,
+      "extra": {}
+    },
+    {
+      "case_id": "H01",
+      "http_status": 404,
+      "reason_code": null,
+      "expected_status": 404,
+      "contract_match": true,
+      "extra": {}
+    },
+    {
+      "case_id": "H03",
+      "http_status": 429,
+      "reason_code": null,
+      "expected_status": 429,
+      "contract_match": true,
+      "extra": {}
+    },
+    {
+      "case_id": "H02",
+      "http_status": 400,
+      "reason_code": "UNSUPPORTED_CONTENT_TYPE",
+      "expected_status": 400,
+      "contract_match": true,
+      "extra": {
+        "reason": "UNSUPPORTED_CONTENT_TYPE"
+      }
+    },
+    {
+      "case_id": "H05",
+      "http_status": 200,
+      "reason_code": null,
+      "expected_status": 200,
+      "contract_match": true,
+      "extra": {}
+    }
+  ],
+  "summary": {
+    "contract_matches": 5,
+    "contract_total": 5
+  },
+  "notes": [
+    "Development defaults were not changed.",
+    "This is a laboratory hardened profile, not a production-bank validation."
+  ]
+}

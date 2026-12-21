@@ -1,0 +1,256 @@
+{
+  "status": "M5_REPRODUCIBLE_BENCHMARK",
+  "seeds": [
+    20261212,
+    20261213,
+    20261214,
+    20261215,
+    20261216
+  ],
+  "n_users_per_seed": 3000,
+  "difficulty": "v2_hard",
+  "crypto_benchmark": {
+    "ML-DSA-44": {
+      "n_iters": 30,
+      "sig_bytes": 2420,
+      "keygen": {
+        "p50_ms": 46.16305005038157,
+        "p95_ms": 50.83308002213016,
+        "mean_ms": 45.81186000723392
+      },
+      "sign": {
+        "p50_ms": 30.02350003225729,
+        "p95_ms": 34.21465996070765,
+        "mean_ms": 29.68959998494635
+      },
+      "verify": {
+        "p50_ms": 26.0262000374496,
+        "p95_ms": 29.395734996069223,
+        "mean_ms": 25.792080000974238
+      }
+    },
+    "ML-DSA-65": {
+      "n_iters": 30,
+      "sig_bytes": 3309,
+      "keygen": {
+        "p50_ms": 48.63680002745241,
+        "p95_ms": 55.06320999702439,
+        "mean_ms": 49.27238000479216
+      },
+      "sign": {
+        "p50_ms": 31.919100030791014,
+        "p95_ms": 37.261184997623765,
+        "mean_ms": 32.191549986600876
+      },
+      "verify": {
+        "p50_ms": 28.31725002033636,
+        "p95_ms": 31.51301002362743,
+        "mean_ms": 28.59084999654442
+      }
+    }
+  },
+  "b0_b5_summary": {
+    "B0_NO_PQC": {
+      "attack_block_rate_mean": 0.0,
+      "attack_block_rate_std": 0.0,
+      "benign_friction_rate_mean": 0.0,
+      "benign_friction_rate_std": 0.0
+    },
+    "B1_FIXED_MLDSA": {
+      "attack_block_rate_mean": 0.0,
+      "attack_block_rate_std": 0.0,
+      "benign_friction_rate_mean": 0.0,
+      "benign_friction_rate_std": 0.0
+    },
+    "B2_GLOBAL_REVOKE": {
+      "attack_block_rate_mean": 0.6323305065733387,
+      "attack_block_rate_std": 0.08292770689220468,
+      "benign_friction_rate_mean": 0.08825620083891814,
+      "benign_friction_rate_std": 0.007614874785760575
+    },
+    "B3_SELECTIVE_REVAL": {
+      "attack_block_rate_mean": 0.6218041907838651,
+      "attack_block_rate_std": 0.09773487938215131,
+      "benign_friction_rate_mean": 0.08825620083891814,
+      "benign_friction_rate_std": 0.007614874785760575
+    },
+    "B4_ML_ADVISORY": {
+      "attack_block_rate_mean": 0.8880191741074765,
+      "attack_block_rate_std": 0.07898637979038872,
+      "benign_friction_rate_mean": 0.03918027614519069,
+      "benign_friction_rate_std": 0.005989225792277705
+    },
+    "B5_QPACT_FULL": {
+      "attack_block_rate_mean": 0.9371763808498228,
+      "attack_block_rate_std": 0.048600716187149506,
+      "benign_friction_rate_mean": 0.11214727170532912,
+      "benign_friction_rate_std": 0.011270034794239143
+    }
+  },
+  "b0_b5_per_seed": {
+    "20261212": {
+      "B0_NO_PQC": {
+        "attack_block_rate": 0.0,
+        "benign_friction_rate": 0.0,
+        "s5_signal_drop_block": 0.0
+      },
+      "B1_FIXED_MLDSA": {
+        "attack_block_rate": 0.0,
+        "benign_friction_rate": 0.0,
+        "s5_signal_drop_block": 0.0
+      },
+      "B2_GLOBAL_REVOKE": {
+        "attack_block_rate": 0.6304347826086957,
+        "benign_friction_rate": 0.08812260536398467,
+        "s5_signal_drop_block": 1.0
+      },
+      "B3_SELECTIVE_REVAL": {
+        "attack_block_rate": 0.6304347826086957,
+        "benign_friction_rate": 0.08812260536398467,
+        "s5_signal_drop_block": 1.0
+      },
+      "B4_ML_ADVISORY": {
+        "attack_block_rate": 0.9565217391304348,
+        "benign_friction_rate": 0.03886152162014231,
+        "s5_signal_drop_block": 1.0
+      },
+      "B5_QPACT_FULL": {
+        "attack_block_rate": 0.9565217391304348,
+        "benign_friction_rate": 0.10946907498631636,
+        "s5_signal_drop_block": 1.0
+      }
+    },
+    "20261213": {
+      "B0_NO_PQC": {
+        "attack_block_rate": 0.0,
+        "benign_friction_rate": 0.0,
+        "s5_signal_drop_block": 0.0
+      },
+      "B1_FIXED_MLDSA": {
+        "attack_block_rate": 0.0,
+        "benign_friction_rate": 0.0,
+        "s5_signal_drop_block": 0.0
+      },
+      "B2_GLOBAL_REVOKE": {
+        "attack_block_rate": 0.7777777777777778,
+        "benign_friction_rate": 0.08695652173913043,
+        "s5_signal_drop_block": 1.0
+      },
+      "B3_SELECTIVE_REVAL": {
+        "attack_block_rate": 0.7777777777777778,
+        "benign_friction_rate": 0.08695652173913043,
+        "s5_signal_drop_block": 1.0
+      },
+      "B4_ML_ADVISORY": {
+        "attack_block_rate": 0.8888888888888888,
+        "benign_friction_rate": 0.04738015607580825,
+        "s5_signal_drop_block": 1.0
+      },
+      "B5_QPACT_FULL": {
+        "attack_block_rate": 0.9722222222222222,
+        "benign_friction_rate": 0.12263099219620958,
+        "s5_signal_drop_block": 1.0
+      }
+    },
+    "20261214": {
+      "B0_NO_PQC": {
+        "attack_block_rate": 0.0,
+        "benign_friction_rate": 0.0,
+        "s5_signal_drop_block": 0.0
+      },
+      "B1_FIXED_MLDSA": {
+        "attack_block_rate": 0.0,
+        "benign_friction_rate": 0.0,
+        "s5_signal_drop_block": 0.0
+      },
+      "B2_GLOBAL_REVOKE": {
+        "attack_block_rate": 0.5882352941176471,
+        "benign_friction_rate": 0.0996126175982291,
+        "s5_signal_drop_block": 1.0
+      },
+      "B3_SELECTIVE_REVAL": {
+        "attack_block_rate": 0.5882352941176471,
+        "benign_friction_rate": 0.0996126175982291,
+        "s5_signal_drop_block": 1.0
+      },
+      "B4_ML_ADVISORY": {
+        "attack_block_rate": 0.9411764705882353,
+        "benign_friction_rate": 0.04427227448810182,
+        "s5_signal_drop_block": 1.0
+      },
+      "B5_QPACT_FULL": {
+        "attack_block_rate": 0.9705882352941176,
+        "benign_friction_rate": 0.12174875484228002,
+        "s5_signal_drop_block": 1.0
+      }
+    },
+    "20261215": {
+      "B0_NO_PQC": {
+        "attack_block_rate": 0.0,
+        "benign_friction_rate": 0.0,
+        "s5_signal_drop_block": 0.0
+      },
+      "B1_FIXED_MLDSA": {
+        "attack_block_rate": 0.0,
+        "benign_friction_rate": 0.0,
+        "s5_signal_drop_block": 0.0
+      },
+      "B2_GLOBAL_REVOKE": {
+        "attack_block_rate": 0.6388888888888888,
+        "benign_friction_rate": 0.07587768969422423,
+        "s5_signal_drop_block": 1.0
+      },
+      "B3_SELECTIVE_REVAL": {
+        "attack_block_rate": 0.6388888888888888,
+        "benign_friction_rate": 0.07587768969422423,
+        "s5_signal_drop_block": 1.0
+      },
+      "B4_ML_ADVISORY": {
+        "attack_block_rate": 0.9166666666666666,
+        "benign_friction_rate": 0.031710079275198186,
+        "s5_signal_drop_block": 1.0
+      },
+      "B5_QPACT_FULL": {
+        "attack_block_rate": 0.9444444444444444,
+        "benign_friction_rate": 0.09173272933182333,
+        "s5_signal_drop_block": 1.0
+      }
+    },
+    "20261216": {
+      "B0_NO_PQC": {
+        "attack_block_rate": 0.0,
+        "benign_friction_rate": 0.0,
+        "s5_signal_drop_block": 0.0
+      },
+      "B1_FIXED_MLDSA": {
+        "attack_block_rate": 0.0,
+        "benign_friction_rate": 0.0,
+        "s5_signal_drop_block": 0.0
+      },
+      "B2_GLOBAL_REVOKE": {
+        "attack_block_rate": 0.5263157894736842,
+        "benign_friction_rate": 0.09071156979902227,
+        "s5_signal_drop_block": 1.0
+      },
+      "B3_SELECTIVE_REVAL": {
+        "attack_block_rate": 0.47368421052631576,
+        "benign_friction_rate": 0.09071156979902227,
+        "s5_signal_drop_block": 1.0
+      },
+      "B4_ML_ADVISORY": {
+        "attack_block_rate": 0.7368421052631579,
+        "benign_friction_rate": 0.03367734926670288,
+        "s5_signal_drop_block": 1.0
+      },
+      "B5_QPACT_FULL": {
+        "attack_block_rate": 0.8421052631578947,
+        "benign_friction_rate": 0.11515480717001629,
+        "s5_signal_drop_block": 1.0
+      }
+    }
+  },
+  "env": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0"
+  }
+}

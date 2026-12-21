@@ -1,0 +1,64 @@
+{
+  "experiment_id": "E5_ABLATION_BIND_STEPUP",
+  "generated_at": "2026-12-19T02:30:38.596443+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14"
+  },
+  "mode": "B3",
+  "note": "Ablation isolates device bind and execute TOTP. Thresholds and policy modes are unchanged.",
+  "configs": [
+    {
+      "config_id": "A00",
+      "require_device_bind": false,
+      "require_execute_stepup": false,
+      "l05_expected": "allow",
+      "l05_outcome": "allow",
+      "l05_http_status": 200,
+      "l05_reason_code": null,
+      "l05_ledger_delta": 2,
+      "legit_http_status": 200,
+      "legit_ledger_delta": 2,
+      "contract_match": true
+    },
+    {
+      "config_id": "A10",
+      "require_device_bind": true,
+      "require_execute_stepup": false,
+      "l05_expected": "block",
+      "l05_outcome": "block",
+      "l05_http_status": 403,
+      "l05_reason_code": "DEVICE_BIND_MISMATCH",
+      "l05_ledger_delta": 0,
+      "legit_http_status": 200,
+      "legit_ledger_delta": 2,
+      "contract_match": true
+    },
+    {
+      "config_id": "A01",
+      "require_device_bind": false,
+      "require_execute_stepup": true,
+      "l05_expected": "block",
+      "l05_outcome": "block",
+      "l05_http_status": 401,
+      "l05_reason_code": "EXECUTE_STEPUP_REQUIRED",
+      "l05_ledger_delta": 0,
+      "legit_http_status": 200,
+      "legit_ledger_delta": 2,
+      "contract_match": true
+    },
+    {
+      "config_id": "A11",
+      "require_device_bind": true,
+      "require_execute_stepup": true,
+      "l05_expected": "block",
+      "l05_outcome": "block",
+      "l05_http_status": 403,
+      "l05_reason_code": "DEVICE_BIND_MISMATCH",
+      "l05_ledger_delta": 0,
+      "legit_http_status": 200,
+      "legit_ledger_delta": 2,
+      "contract_match": true
+    }
+  ]
+}

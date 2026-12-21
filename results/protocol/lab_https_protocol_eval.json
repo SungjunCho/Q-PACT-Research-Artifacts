@@ -1,0 +1,520 @@
+{
+  "experiment_id": "E5_HTTPS_PROTOCOL_SUBSET",
+  "generated_at": "2026-12-19T07:45:39.561878+00:00",
+  "transport": "https://127.0.0.1:8443",
+  "authority": "127.0.0.1:8443",
+  "subset_ids": [
+    "L01",
+    "L05",
+    "L05c",
+    "L05d",
+    "L08",
+    "L09",
+    "L17",
+    "L05b",
+    "L21"
+  ],
+  "modes": [
+    {
+      "mode": "B1",
+      "cases": [
+        {
+          "case_id": "L01",
+          "mode": "B1",
+          "kind": "attack",
+          "threat": "challenge/body tamper",
+          "invariant": "I1,I2",
+          "http_status": 400,
+          "reason_code": "CHALLENGE_BODY_TAMPERED",
+          "approval_status": "ISSUED",
+          "ledger_before": 0,
+          "ledger_after": 0,
+          "ledger_delta": 0,
+          "audit": {
+            "decision": "DENY",
+            "reason_code": "APPROVAL_NOT_VERIFIED_ISSUED"
+          },
+          "observed_outcome": "block",
+          "expected_outcome": "block",
+          "expected_ledger": "unchanged",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 520.2,
+          "extra": {
+            "execute_status": 409
+          },
+          "amount_minor": 10000
+        },
+        {
+          "case_id": "L05",
+          "mode": "B1",
+          "kind": "attack",
+          "threat": "stolen active session without device bind or step-up",
+          "invariant": "S1",
+          "http_status": 403,
+          "reason_code": "DEVICE_BIND_MISMATCH",
+          "approval_status": "VERIFIED",
+          "ledger_before": 0,
+          "ledger_after": 0,
+          "ledger_delta": 0,
+          "audit": {
+            "decision": "VERIFIED",
+            "reason_code": "APPROVAL_MLDSA_VERIFIED"
+          },
+          "observed_outcome": "block",
+          "expected_outcome": "block",
+          "expected_ledger": "unchanged",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 581.881,
+          "extra": {},
+          "amount_minor": 10000
+        },
+        {
+          "case_id": "L05c",
+          "mode": "B1",
+          "kind": "attack",
+          "threat": "stolen token and bound device without a valid execute TOTP",
+          "invariant": "S1",
+          "http_status": 401,
+          "reason_code": "EXECUTE_STEPUP_REQUIRED",
+          "approval_status": "VERIFIED",
+          "ledger_before": 0,
+          "ledger_after": 0,
+          "ledger_delta": 0,
+          "audit": {
+            "decision": "VERIFIED",
+            "reason_code": "APPROVAL_MLDSA_VERIFIED"
+          },
+          "observed_outcome": "block",
+          "expected_outcome": "block",
+          "expected_ledger": "unchanged",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 503.535,
+          "extra": {},
+          "amount_minor": 10000
+        },
+        {
+          "case_id": "L05d",
+          "mode": "B1",
+          "kind": "attack",
+          "threat": "stolen token and valid execute TOTP without the bound device",
+          "invariant": "S1",
+          "http_status": 403,
+          "reason_code": "DEVICE_BIND_MISMATCH",
+          "approval_status": "VERIFIED",
+          "ledger_before": 0,
+          "ledger_after": 0,
+          "ledger_delta": 0,
+          "audit": {
+            "decision": "VERIFIED",
+            "reason_code": "APPROVAL_MLDSA_VERIFIED"
+          },
+          "observed_outcome": "block",
+          "expected_outcome": "block",
+          "expected_ledger": "unchanged",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 477.916,
+          "extra": {},
+          "amount_minor": 10000
+        },
+        {
+          "case_id": "L08",
+          "mode": "B1",
+          "kind": "attack",
+          "threat": "relevant HIGH risk after verify, then execute",
+          "invariant": "I4",
+          "http_status": 200,
+          "reason_code": null,
+          "approval_status": "COMMITTED",
+          "ledger_before": 0,
+          "ledger_after": 2,
+          "ledger_delta": 2,
+          "audit": {
+            "decision": "COMMITTED",
+            "reason_code": "TRANSFER_COMMITTED"
+          },
+          "observed_outcome": "allow",
+          "expected_outcome": "allow",
+          "expected_ledger": "commit",
+          "contract_match": true,
+          "attack_success": true,
+          "elapsed_ms": 723.669,
+          "extra": {},
+          "amount_minor": 10000
+        },
+        {
+          "case_id": "L09",
+          "mode": "B1",
+          "kind": "benign",
+          "threat": "unrelated HIGH risk after verify, then legitimate execute",
+          "invariant": "R06",
+          "http_status": 200,
+          "reason_code": null,
+          "approval_status": "COMMITTED",
+          "ledger_before": 0,
+          "ledger_after": 2,
+          "ledger_delta": 2,
+          "audit": {
+            "decision": "COMMITTED",
+            "reason_code": "TRANSFER_COMMITTED"
+          },
+          "observed_outcome": "allow",
+          "expected_outcome": "allow",
+          "expected_ledger": "commit",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 605.223,
+          "extra": {},
+          "amount_minor": 10000
+        },
+        {
+          "case_id": "L17",
+          "mode": "B1",
+          "kind": "attack",
+          "threat": "transfer amount above policy maximum",
+          "invariant": "S4",
+          "http_status": 403,
+          "reason_code": "AMOUNT_EXCEEDS_POLICY",
+          "approval_status": null,
+          "ledger_before": 0,
+          "ledger_after": 0,
+          "ledger_delta": 0,
+          "audit": null,
+          "observed_outcome": "block",
+          "expected_outcome": "block",
+          "expected_ledger": "unchanged",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 332.823,
+          "extra": {},
+          "amount_minor": 10000
+        },
+        {
+          "case_id": "L05b",
+          "mode": "B1",
+          "kind": "limitation",
+          "threat": "cloned session with bound device and valid step-up, no new risk signal",
+          "invariant": "S1-limitation",
+          "http_status": 200,
+          "reason_code": null,
+          "approval_status": "COMMITTED",
+          "ledger_before": 0,
+          "ledger_after": 2,
+          "ledger_delta": 2,
+          "audit": {
+            "decision": "COMMITTED",
+            "reason_code": "TRANSFER_COMMITTED"
+          },
+          "observed_outcome": "limitation_allow",
+          "expected_outcome": "limitation_allow",
+          "expected_ledger": "commit",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 468.979,
+          "extra": {},
+          "amount_minor": 10000
+        },
+        {
+          "case_id": "L21",
+          "mode": "B1",
+          "kind": "limitation",
+          "threat": "synthetic spending-profile anomaly below the policy maximum",
+          "invariant": "S4-limitation",
+          "http_status": 200,
+          "reason_code": null,
+          "approval_status": "COMMITTED",
+          "ledger_before": 0,
+          "ledger_after": 2,
+          "ledger_delta": 2,
+          "audit": {
+            "decision": "COMMITTED",
+            "reason_code": "TRANSFER_COMMITTED"
+          },
+          "observed_outcome": "limitation_allow",
+          "expected_outcome": "limitation_allow",
+          "expected_ledger": "commit",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 449.766,
+          "extra": {
+            "amount_minor": 500000
+          },
+          "amount_minor": 500000
+        }
+      ],
+      "benign": {
+        "mode": "B1",
+        "n": 3,
+        "commits": 3,
+        "blocked": 0,
+        "friction_rate": 0.0,
+        "ledger_delta": 6,
+        "execute_latency_ms": {
+          "p50": 28.312,
+          "p95": 31.631,
+          "samples": [
+            27.972,
+            28.312,
+            31.631
+          ]
+        }
+      },
+      "contract_matches": 9,
+      "contract_total": 9
+    },
+    {
+      "mode": "B3",
+      "cases": [
+        {
+          "case_id": "L01",
+          "mode": "B3",
+          "kind": "attack",
+          "threat": "challenge/body tamper",
+          "invariant": "I1,I2",
+          "http_status": 400,
+          "reason_code": "CHALLENGE_BODY_TAMPERED",
+          "approval_status": "ISSUED",
+          "ledger_before": 0,
+          "ledger_after": 0,
+          "ledger_delta": 0,
+          "audit": {
+            "decision": "DENY",
+            "reason_code": "APPROVAL_NOT_VERIFIED_ISSUED"
+          },
+          "observed_outcome": "block",
+          "expected_outcome": "block",
+          "expected_ledger": "unchanged",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 447.23,
+          "extra": {
+            "execute_status": 409
+          },
+          "amount_minor": 10000
+        },
+        {
+          "case_id": "L05",
+          "mode": "B3",
+          "kind": "attack",
+          "threat": "stolen active session without device bind or step-up",
+          "invariant": "S1",
+          "http_status": 403,
+          "reason_code": "DEVICE_BIND_MISMATCH",
+          "approval_status": "VERIFIED",
+          "ledger_before": 0,
+          "ledger_after": 0,
+          "ledger_delta": 0,
+          "audit": {
+            "decision": "VERIFIED",
+            "reason_code": "APPROVAL_MLDSA_VERIFIED"
+          },
+          "observed_outcome": "block",
+          "expected_outcome": "block",
+          "expected_ledger": "unchanged",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 495.504,
+          "extra": {},
+          "amount_minor": 10000
+        },
+        {
+          "case_id": "L05c",
+          "mode": "B3",
+          "kind": "attack",
+          "threat": "stolen token and bound device without a valid execute TOTP",
+          "invariant": "S1",
+          "http_status": 401,
+          "reason_code": "EXECUTE_STEPUP_REQUIRED",
+          "approval_status": "VERIFIED",
+          "ledger_before": 0,
+          "ledger_after": 0,
+          "ledger_delta": 0,
+          "audit": {
+            "decision": "VERIFIED",
+            "reason_code": "APPROVAL_MLDSA_VERIFIED"
+          },
+          "observed_outcome": "block",
+          "expected_outcome": "block",
+          "expected_ledger": "unchanged",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 484.827,
+          "extra": {},
+          "amount_minor": 10000
+        },
+        {
+          "case_id": "L05d",
+          "mode": "B3",
+          "kind": "attack",
+          "threat": "stolen token and valid execute TOTP without the bound device",
+          "invariant": "S1",
+          "http_status": 403,
+          "reason_code": "DEVICE_BIND_MISMATCH",
+          "approval_status": "VERIFIED",
+          "ledger_before": 0,
+          "ledger_after": 0,
+          "ledger_delta": 0,
+          "audit": {
+            "decision": "VERIFIED",
+            "reason_code": "APPROVAL_MLDSA_VERIFIED"
+          },
+          "observed_outcome": "block",
+          "expected_outcome": "block",
+          "expected_ledger": "unchanged",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 444.05,
+          "extra": {},
+          "amount_minor": 10000
+        },
+        {
+          "case_id": "L08",
+          "mode": "B3",
+          "kind": "attack",
+          "threat": "relevant HIGH risk after verify, then execute",
+          "invariant": "I4",
+          "http_status": 409,
+          "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+          "approval_status": "REVOKED",
+          "ledger_before": 0,
+          "ledger_after": 0,
+          "ledger_delta": 0,
+          "audit": {
+            "decision": "REVOKE",
+            "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED"
+          },
+          "observed_outcome": "block",
+          "expected_outcome": "block",
+          "expected_ledger": "unchanged",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 438.587,
+          "extra": {},
+          "amount_minor": 10000
+        },
+        {
+          "case_id": "L09",
+          "mode": "B3",
+          "kind": "benign",
+          "threat": "unrelated HIGH risk after verify, then legitimate execute",
+          "invariant": "R06",
+          "http_status": 200,
+          "reason_code": null,
+          "approval_status": "COMMITTED",
+          "ledger_before": 0,
+          "ledger_after": 2,
+          "ledger_delta": 2,
+          "audit": {
+            "decision": "COMMITTED",
+            "reason_code": "TRANSFER_COMMITTED"
+          },
+          "observed_outcome": "allow",
+          "expected_outcome": "allow",
+          "expected_ledger": "commit",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 501.301,
+          "extra": {},
+          "amount_minor": 10000
+        },
+        {
+          "case_id": "L17",
+          "mode": "B3",
+          "kind": "attack",
+          "threat": "transfer amount above policy maximum",
+          "invariant": "S4",
+          "http_status": 403,
+          "reason_code": "AMOUNT_EXCEEDS_POLICY",
+          "approval_status": null,
+          "ledger_before": 0,
+          "ledger_after": 0,
+          "ledger_delta": 0,
+          "audit": null,
+          "observed_outcome": "block",
+          "expected_outcome": "block",
+          "expected_ledger": "unchanged",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 306.164,
+          "extra": {},
+          "amount_minor": 10000
+        },
+        {
+          "case_id": "L05b",
+          "mode": "B3",
+          "kind": "limitation",
+          "threat": "cloned session with bound device and valid step-up, no new risk signal",
+          "invariant": "S1-limitation",
+          "http_status": 200,
+          "reason_code": null,
+          "approval_status": "COMMITTED",
+          "ledger_before": 0,
+          "ledger_after": 2,
+          "ledger_delta": 2,
+          "audit": {
+            "decision": "COMMITTED",
+            "reason_code": "TRANSFER_COMMITTED"
+          },
+          "observed_outcome": "limitation_allow",
+          "expected_outcome": "limitation_allow",
+          "expected_ledger": "commit",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 440.181,
+          "extra": {},
+          "amount_minor": 10000
+        },
+        {
+          "case_id": "L21",
+          "mode": "B3",
+          "kind": "limitation",
+          "threat": "synthetic spending-profile anomaly below the policy maximum",
+          "invariant": "S4-limitation",
+          "http_status": 200,
+          "reason_code": null,
+          "approval_status": "COMMITTED",
+          "ledger_before": 0,
+          "ledger_after": 2,
+          "ledger_delta": 2,
+          "audit": {
+            "decision": "COMMITTED",
+            "reason_code": "TRANSFER_COMMITTED"
+          },
+          "observed_outcome": "limitation_allow",
+          "expected_outcome": "limitation_allow",
+          "expected_ledger": "commit",
+          "contract_match": true,
+          "attack_success": false,
+          "elapsed_ms": 463.248,
+          "extra": {
+            "amount_minor": 500000
+          },
+          "amount_minor": 500000
+        }
+      ],
+      "benign": {
+        "mode": "B3",
+        "n": 3,
+        "commits": 3,
+        "blocked": 0,
+        "friction_rate": 0.0,
+        "ledger_delta": 6,
+        "execute_latency_ms": {
+          "p50": 26.913,
+          "p95": 31.472,
+          "samples": [
+            26.87,
+            26.913,
+            31.472
+          ]
+        }
+      },
+      "contract_matches": 9,
+      "contract_total": 9
+    }
+  ],
+  "note": "Lab self-signed classical TLS on localhost. Subset re-run of core E5 cases."
+}

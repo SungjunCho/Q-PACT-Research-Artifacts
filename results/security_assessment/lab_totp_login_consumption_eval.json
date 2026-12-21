@@ -1,0 +1,27 @@
+{
+  "experiment_id": "E5_TOTP_LOGIN_CONSUMPTION",
+  "generated_at": "2026-12-19T22:55:21.615709+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14",
+    "mode": "B3",
+    "accounts": "synthetic"
+  },
+  "historical_execute_consumption": "results/lab/lab_totp_consumption_eval.json",
+  "note": "Login and execute share totp_consumptions. A fresh unused TOTP can still succeed. L05b remains a residual when the cloned session presents a fresh unused code.",
+  "measured": {
+    "login_status": 200,
+    "reuse_login_status": 401,
+    "reuse_login_reason": "TOTP_ALREADY_CONSUMED",
+    "reuse_execute_status": 401,
+    "reuse_execute_reason": "TOTP_ALREADY_CONSUMED",
+    "fresh_execute_status": 200,
+    "ledger": 2
+  },
+  "residual": {
+    "l05b_status": 200,
+    "l05b_ledger_delta": 2
+  },
+  "contract_match": true,
+  "login_totp_consumed": true
+}

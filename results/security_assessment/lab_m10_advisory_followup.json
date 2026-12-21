@@ -1,0 +1,44 @@
+{
+  "experiment_id": "E5_M10_ADVISORY_FOLLOWUP",
+  "generated_at": "2026-12-19T22:56:10.474130+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14",
+    "mode": "B5",
+    "accounts": "synthetic"
+  },
+  "historical_mutation_json": "results/lab/lab_protocol_mutation_eval.json",
+  "detector": {
+    "mode": "B5",
+    "deterministic_decision": "KEEP",
+    "later_event": "intersecting LOW",
+    "amount_minor": 100000000,
+    "wait_seconds": 18,
+    "balance_raised_for_this_lab_case": true,
+    "frozen_weights_unchanged": true
+  },
+  "original": {
+    "http_status": 409,
+    "reason_code": "ML_ADVISORY_ELEVATED_REAUTH_REQUIRED",
+    "ledger_delta": 0,
+    "signal_age_seconds": 18.028,
+    "amount_minor": 100000000,
+    "wait_seconds": 18
+  },
+  "mutant": {
+    "http_status": 200,
+    "reason_code": null,
+    "ledger_delta": 2,
+    "signal_age_seconds": 18.016,
+    "amount_minor": 100000000,
+    "wait_seconds": 18
+  },
+  "original_pass": true,
+  "mutant_detected": true,
+  "notes": [
+    "This follow-up does not rewrite the stored 9/10 mutation JSON.",
+    "Intersecting HIGH still returns deterministic REVOKE before the advisory.",
+    "The KEEP path used here is a constructed laboratory case with a raised balance and an aged but still fresh signal.",
+    "Frozen advisory weights and the 0.50 threshold were not changed."
+  ]
+}

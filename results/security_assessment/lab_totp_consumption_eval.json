@@ -1,0 +1,22 @@
+{
+  "experiment_id": "E5_TOTP_EXECUTE_CONSUMPTION",
+  "generated_at": "2026-12-19T18:05:27.691913+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14",
+    "mode": "B3",
+    "accounts": "synthetic"
+  },
+  "historical_p92": "results/lab/lab_protocol_vuln_ext_eval.json",
+  "note": "P92 JSON is the pre-change observation and is not rewritten.",
+  "measured": {
+    "first_status": 200,
+    "reuse_status": 401,
+    "reuse_reason": "TOTP_ALREADY_CONSUMED",
+    "fresh_status": 200,
+    "replay_status": 200,
+    "ledger": 4
+  },
+  "contract_match": true,
+  "login_totp_consumed": false
+}

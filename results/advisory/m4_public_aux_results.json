@@ -1,0 +1,652 @@
+{
+  "status": "PUBLIC_AUX_NOT_FINAL",
+  "note": "Network auxiliary validation on public IDS flows. Not the banking fusion evaluation and not evidence of production detection. Single seed; no model freezing for final evaluation.",
+  "seed": 20261212,
+  "train_max": 400000,
+  "data_root_name": "PCAP-AIDE/data (root resolved at runtime; path not embedded)",
+  "design_limits": [
+    "UNSW-NB15: time-only split (43 source IPs; attacks concentrated on few IPs, entity split infeasible).",
+    "CIC-IDS2018: flow-only features (CSV has no IP identifiers); no history features; bootstrap over 1-minute blocks.",
+    "Temporal shift: UNSW attack share is ~7% in the train window and ~19-22% in val/test; read metrics with that shift in mind.",
+    "UNSW dataset-provided ct_* aggregates excluded (causality not verifiable).",
+    "Train subsampled to TRAIN_MAX rows; val/test full."
+  ],
+  "datasets": {
+    "UNSW-NB15": {
+      "cut": {
+        "t_val_start": 1424233663.0,
+        "t_test_start": 1424247757.0
+      },
+      "splits": {
+        "train": {
+          "n": 400000,
+          "n_pos": 28576,
+          "n_full_window": 1524019
+        },
+        "val": {
+          "n": 507980,
+          "n_pos": 113164
+        },
+        "test": {
+          "n": 508048,
+          "n_pos": 99118,
+          "n_clusters": 38
+        }
+      },
+      "dedup_vs_train": {
+        "key": "raw flow attributes",
+        "n_test_removed": 212204,
+        "frac_test_removed": 0.4176849431549775,
+        "n_test_dedup_pos": 20199
+      },
+      "results": [
+        {
+          "name": "RF",
+          "variant": "FLOW",
+          "threshold": 0.072529,
+          "val_fpr": 0.0300924987842438,
+          "val_recall": 1.0,
+          "test": {
+            "tp": 99118,
+            "fp": 12410,
+            "tn": 396520,
+            "fn": 0,
+            "fpr": 0.030347492235834984,
+            "recall": 1.0,
+            "precision": 0.8887274944408579,
+            "f1": 0.9410859926131994
+          },
+          "pr_auc": 0.9974689042140513,
+          "n_test_attempts": 508048,
+          "n_test_positive": 99118,
+          "ci95": {
+            "fpr": [
+              0.008476631667927724,
+              0.07025697226970526
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              0.8276916259192715,
+              0.9666640314567352
+            ]
+          },
+          "bootstrap_B": 1000,
+          "hyperparams": {
+            "n_estimators": 300,
+            "max_depth": 8,
+            "min_samples_leaf": 5,
+            "class_weight": "balanced",
+            "random_state": 20261212,
+            "n_jobs": 1
+          },
+          "dataset": "UNSW-NB15",
+          "protocol": "test_all"
+        },
+        {
+          "name": "RF",
+          "variant": "FLOW",
+          "threshold": 0.072529,
+          "val_fpr": 0.0300924987842438,
+          "val_recall": 1.0,
+          "test": {
+            "tp": 20199,
+            "fp": 10073,
+            "tn": 265572,
+            "fn": 0,
+            "fpr": 0.036543380072194306,
+            "recall": 1.0,
+            "precision": 0.6672502642706131,
+            "f1": 0.8004200431931208
+          },
+          "pr_auc": 0.9614199139279174,
+          "n_test_attempts": 295844,
+          "n_test_positive": 20199,
+          "ci95": {
+            "fpr": [
+              0.009299339600676838,
+              0.09466864824074615
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              0.695609604666609,
+              0.8610233872757552
+            ]
+          },
+          "bootstrap_B": 1000,
+          "hyperparams": {
+            "n_estimators": 300,
+            "max_depth": 8,
+            "min_samples_leaf": 5,
+            "class_weight": "balanced",
+            "random_state": 20261212,
+            "n_jobs": 1
+          },
+          "dataset": "UNSW-NB15",
+          "protocol": "test_dedup_vs_train"
+        },
+        {
+          "name": "XGB",
+          "variant": "FLOW",
+          "threshold": 0.043327,
+          "val_fpr": 0.026840350948289838,
+          "val_recall": 1.0,
+          "test": {
+            "tp": 99118,
+            "fp": 10530,
+            "tn": 398400,
+            "fn": 0,
+            "fpr": 0.025750128383830975,
+            "recall": 1.0,
+            "precision": 0.903965416605866,
+            "f1": 0.9495607522297692
+          },
+          "pr_auc": 0.9980361279414183,
+          "n_test_attempts": 508048,
+          "n_test_positive": 99118,
+          "ci95": {
+            "fpr": [
+              0.005644999138131076,
+              0.06152956191339672
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              0.8809293490673281,
+              0.9724691991147351
+            ]
+          },
+          "bootstrap_B": 1000,
+          "hyperparams": {
+            "n_estimators": 300,
+            "max_depth": 4,
+            "learning_rate": 0.05,
+            "subsample": 0.9,
+            "colsample_bytree": 0.9,
+            "scale_pos_weight": 12.997760358342665,
+            "random_state": 20261212,
+            "n_jobs": 1,
+            "eval_metric": "logloss",
+            "tree_method": "hist"
+          },
+          "dataset": "UNSW-NB15",
+          "protocol": "test_all"
+        },
+        {
+          "name": "XGB",
+          "variant": "FLOW",
+          "threshold": 0.043327,
+          "val_fpr": 0.026840350948289838,
+          "val_recall": 1.0,
+          "test": {
+            "tp": 20199,
+            "fp": 8694,
+            "tn": 266951,
+            "fn": 0,
+            "fpr": 0.031540568484826496,
+            "recall": 1.0,
+            "precision": 0.6990966670127713,
+            "f1": 0.8229039354681008
+          },
+          "pr_auc": 0.970885710330159,
+          "n_test_attempts": 295844,
+          "n_test_positive": 20199,
+          "ci95": {
+            "fpr": [
+              0.0064848278350149065,
+              0.08582322695974252
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              0.7899985600552004,
+              0.8894694125026302
+            ]
+          },
+          "bootstrap_B": 1000,
+          "hyperparams": {
+            "n_estimators": 300,
+            "max_depth": 4,
+            "learning_rate": 0.05,
+            "subsample": 0.9,
+            "colsample_bytree": 0.9,
+            "scale_pos_weight": 12.997760358342665,
+            "random_state": 20261212,
+            "n_jobs": 1,
+            "eval_metric": "logloss",
+            "tree_method": "hist"
+          },
+          "dataset": "UNSW-NB15",
+          "protocol": "test_dedup_vs_train"
+        },
+        {
+          "name": "RF",
+          "variant": "FLOW_HIST",
+          "threshold": 0.194731,
+          "val_fpr": 0.028028246069054952,
+          "val_recall": 1.0,
+          "test": {
+            "tp": 99118,
+            "fp": 10873,
+            "tn": 398057,
+            "fn": 0,
+            "fpr": 0.02658890274619128,
+            "recall": 1.0,
+            "precision": 0.9011464574374267,
+            "f1": 0.9480031945062144
+          },
+          "pr_auc": 0.9946752754093829,
+          "n_test_attempts": 508048,
+          "n_test_positive": 99118,
+          "ci95": {
+            "fpr": [
+              0.0056621461284681734,
+              0.06506689017846329
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              0.8814849055932866,
+              0.9745794153393463
+            ]
+          },
+          "bootstrap_B": 1000,
+          "hyperparams": {
+            "n_estimators": 300,
+            "max_depth": 8,
+            "min_samples_leaf": 5,
+            "class_weight": "balanced",
+            "random_state": 20261212,
+            "n_jobs": 1
+          },
+          "dataset": "UNSW-NB15",
+          "protocol": "test_all"
+        },
+        {
+          "name": "RF",
+          "variant": "FLOW_HIST",
+          "threshold": 0.194731,
+          "val_fpr": 0.028028246069054952,
+          "val_recall": 1.0,
+          "test": {
+            "tp": 20199,
+            "fp": 9095,
+            "tn": 266550,
+            "fn": 0,
+            "fpr": 0.032995338206751434,
+            "recall": 1.0,
+            "precision": 0.6895268655697413,
+            "f1": 0.8162366395247813
+          },
+          "pr_auc": 0.9456349086947231,
+          "n_test_attempts": 295844,
+          "n_test_positive": 20199,
+          "ci95": {
+            "fpr": [
+              0.0064788970247716335,
+              0.09150433963227912
+            ],
+            "recall": [
+              1.0,
+              1.0
+            ],
+            "f1": [
+              0.7753860895236881,
+              0.8954922926705798
+            ]
+          },
+          "bootstrap_B": 1000,
+          "hyperparams": {
+            "n_estimators": 300,
+            "max_depth": 8,
+            "min_samples_leaf": 5,
+            "class_weight": "balanced",
+            "random_state": 20261212,
+            "n_jobs": 1
+          },
+          "dataset": "UNSW-NB15",
+          "protocol": "test_dedup_vs_train"
+        },
+        {
+          "name": "XGB",
+          "variant": "FLOW_HIST",
+          "threshold": 0.040318,
+          "val_fpr": 0.028613328740476576,
+          "val_recall": 1.0,
+          "test": {
+            "tp": 99043,
+            "fp": 11580,
+            "tn": 397350,
+            "fn": 75,
+            "fpr": 0.028317805003301298,
+            "recall": 0.9992433261365241,
+            "precision": 0.8953201413810871,
+            "f1": 0.9444314654740847
+          },
+          "pr_auc": 0.9976287133886785,
+          "n_test_attempts": 508048,
+          "n_test_positive": 99118,
+          "ci95": {
+            "fpr": [
+              0.005931574576345068,
+              0.06767898445717606
+            ],
+            "recall": [
+              0.9939491730536507,
+              1.0
+            ],
+            "f1": [
+              0.8681252235659901,
+              0.973112401716439
+            ]
+          },
+          "bootstrap_B": 1000,
+          "hyperparams": {
+            "n_estimators": 300,
+            "max_depth": 4,
+            "learning_rate": 0.05,
+            "subsample": 0.9,
+            "colsample_bytree": 0.9,
+            "scale_pos_weight": 12.997760358342665,
+            "random_state": 20261212,
+            "n_jobs": 1,
+            "eval_metric": "logloss",
+            "tree_method": "hist"
+          },
+          "dataset": "UNSW-NB15",
+          "protocol": "test_all"
+        },
+        {
+          "name": "XGB",
+          "variant": "FLOW_HIST",
+          "threshold": 0.040318,
+          "val_fpr": 0.028613328740476576,
+          "val_recall": 1.0,
+          "test": {
+            "tp": 20149,
+            "fp": 9748,
+            "tn": 265897,
+            "fn": 50,
+            "fpr": 0.03536432730504816,
+            "recall": 0.9975246299321748,
+            "precision": 0.6739472187844934,
+            "f1": 0.804415522197381
+          },
+          "pr_auc": 0.9646810796301609,
+          "n_test_attempts": 295844,
+          "n_test_positive": 20199,
+          "ci95": {
+            "fpr": [
+              0.006497283200792758,
+              0.09701974645422275
+            ],
+            "recall": [
+              0.9904122722914669,
+              1.0
+            ],
+            "f1": [
+              0.7667186224300453,
+              0.896103589598612
+            ]
+          },
+          "bootstrap_B": 1000,
+          "hyperparams": {
+            "n_estimators": 300,
+            "max_depth": 4,
+            "learning_rate": 0.05,
+            "subsample": 0.9,
+            "colsample_bytree": 0.9,
+            "scale_pos_weight": 12.997760358342665,
+            "random_state": 20261212,
+            "n_jobs": 1,
+            "eval_metric": "logloss",
+            "tree_method": "hist"
+          },
+          "dataset": "UNSW-NB15",
+          "protocol": "test_dedup_vs_train"
+        }
+      ],
+      "n_rows_total": 2540047,
+      "n_source_ips": 44
+    },
+    "CIC-IDS2018": {
+      "cut": {
+        "t_val_start": 1519968439.0,
+        "t_test_start": 1519988788.0
+      },
+      "splits": {
+        "train": {
+          "n": 400000,
+          "n_pos": 113095,
+          "n_full_window": 827797
+        },
+        "val": {
+          "n": 275935,
+          "n_pos": 30264
+        },
+        "test": {
+          "n": 275943,
+          "n_pos": 114636,
+          "n_clusters": 114
+        }
+      },
+      "dedup_vs_train": {
+        "key": "raw flow attributes",
+        "n_test_removed": 79812,
+        "frac_test_removed": 0.28923364607908153,
+        "n_test_dedup_pos": 57525
+      },
+      "results": [
+        {
+          "name": "RF",
+          "variant": "FLOW",
+          "threshold": 0.324976,
+          "val_fpr": 0.042084739346524416,
+          "val_recall": 0.9992730637060534,
+          "test": {
+            "tp": 114632,
+            "fp": 2795,
+            "tn": 158512,
+            "fn": 4,
+            "fpr": 0.017327208366654887,
+            "recall": 0.9999651069472069,
+            "precision": 0.9761979783184447,
+            "f1": 0.9879386201160892
+          },
+          "pr_auc": 0.9999906211950391,
+          "n_test_attempts": 275943,
+          "n_test_positive": 114636,
+          "ci95": {
+            "fpr": [
+              0.015926171349258524,
+              0.018745919386215507
+            ],
+            "recall": [
+              0.9999202640826498,
+              1.0
+            ],
+            "f1": [
+              0.9857966733729321,
+              0.9899258550264898
+            ]
+          },
+          "bootstrap_B": 1000,
+          "hyperparams": {
+            "n_estimators": 300,
+            "max_depth": 8,
+            "min_samples_leaf": 5,
+            "class_weight": "balanced",
+            "random_state": 20261212,
+            "n_jobs": 1
+          },
+          "dataset": "CIC-IDS2018",
+          "protocol": "test_all"
+        },
+        {
+          "name": "RF",
+          "variant": "FLOW",
+          "threshold": 0.324976,
+          "val_fpr": 0.042084739346524416,
+          "val_recall": 0.9992730637060534,
+          "test": {
+            "tp": 57521,
+            "fp": 2611,
+            "tn": 135995,
+            "fn": 4,
+            "fpr": 0.01883756835923409,
+            "recall": 0.9999304650152108,
+            "precision": 0.9565788598416817,
+            "f1": 0.9777743780650535
+          },
+          "pr_auc": 0.9999655262966232,
+          "n_test_attempts": 196131,
+          "n_test_positive": 57525,
+          "ci95": {
+            "fpr": [
+              0.017346811787788186,
+              0.020398110022257856
+            ],
+            "recall": [
+              0.9998411657054334,
+              1.0
+            ],
+            "f1": [
+              0.9739193225544095,
+              0.9812175602528614
+            ]
+          },
+          "bootstrap_B": 1000,
+          "hyperparams": {
+            "n_estimators": 300,
+            "max_depth": 8,
+            "min_samples_leaf": 5,
+            "class_weight": "balanced",
+            "random_state": 20261212,
+            "n_jobs": 1
+          },
+          "dataset": "CIC-IDS2018",
+          "protocol": "test_dedup_vs_train"
+        },
+        {
+          "name": "XGB",
+          "variant": "FLOW",
+          "threshold": 0.338981,
+          "val_fpr": 0.04502362916257922,
+          "val_recall": 0.9993061062648692,
+          "test": {
+            "tp": 114629,
+            "fp": 5467,
+            "tn": 155840,
+            "fn": 7,
+            "fpr": 0.03389189557799723,
+            "recall": 0.999938937157612,
+            "precision": 0.9544780841993072,
+            "f1": 0.9766797880135645
+          },
+          "pr_auc": 0.9999758059188153,
+          "n_test_attempts": 275943,
+          "n_test_positive": 114636,
+          "ci95": {
+            "fpr": [
+              0.030742008525194757,
+              0.03753943006094991
+            ],
+            "recall": [
+              0.9998894425972142,
+              0.9999818480149821
+            ],
+            "f1": [
+              0.9724359478451333,
+              0.980736526673815
+            ]
+          },
+          "bootstrap_B": 1000,
+          "hyperparams": {
+            "n_estimators": 300,
+            "max_depth": 4,
+            "learning_rate": 0.05,
+            "subsample": 0.9,
+            "colsample_bytree": 0.9,
+            "scale_pos_weight": 2.5368495512622133,
+            "random_state": 20261212,
+            "n_jobs": 1,
+            "eval_metric": "logloss",
+            "tree_method": "hist"
+          },
+          "dataset": "CIC-IDS2018",
+          "protocol": "test_all"
+        },
+        {
+          "name": "XGB",
+          "variant": "FLOW",
+          "threshold": 0.338981,
+          "val_fpr": 0.04502362916257922,
+          "val_recall": 0.9993061062648692,
+          "test": {
+            "tp": 57518,
+            "fp": 5336,
+            "tn": 133270,
+            "fn": 7,
+            "fpr": 0.03849761193599123,
+            "recall": 0.9998783137766188,
+            "precision": 0.9151048461513985,
+            "f1": 0.9556151820500254
+          },
+          "pr_auc": 0.9999283710304887,
+          "n_test_attempts": 196131,
+          "n_test_positive": 57525,
+          "ci95": {
+            "fpr": [
+              0.03497016314832719,
+              0.04250120633967024
+            ],
+            "recall": [
+              0.9997797516503515,
+              0.9999638292369272
+            ],
+            "f1": [
+              0.9477209718481163,
+              0.9631968968298308
+            ]
+          },
+          "bootstrap_B": 1000,
+          "hyperparams": {
+            "n_estimators": 300,
+            "max_depth": 4,
+            "learning_rate": 0.05,
+            "subsample": 0.9,
+            "colsample_bytree": 0.9,
+            "scale_pos_weight": 2.5368495512622133,
+            "random_state": 20261212,
+            "n_jobs": 1,
+            "eval_metric": "logloss",
+            "tree_method": "hist"
+          },
+          "dataset": "CIC-IDS2018",
+          "protocol": "test_dedup_vs_train"
+        }
+      ],
+      "n_rows_total": 1379675,
+      "n_features": 78
+    }
+  },
+  "env": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "sklearn": "1.10.0",
+    "xgboost": "3.4.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2"
+  }
+}

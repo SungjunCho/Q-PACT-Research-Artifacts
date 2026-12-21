@@ -1,0 +1,122 @@
+{
+  "seeds": [
+    20261212,
+    20261213,
+    20261214,
+    20261215,
+    20261216
+  ],
+  "aggregate_test": {
+    "RBA_b01": {
+      "method": "RBA (Freeman-style), budget 1.0%",
+      "recall_mean": 0.07198306163823405,
+      "recall_std": 0.028516047553274027,
+      "friction_mean": 0.010010746189590062,
+      "friction_std": 0.00013896471966359992
+    },
+    "ML_b01": {
+      "method": "ML advisory (XGBoost), budget 1.0%",
+      "recall_mean": 0.22336769233320958,
+      "recall_std": 0.02667413821963835,
+      "friction_mean": 0.0037073731310683596,
+      "friction_std": 0.0011215376582121713
+    },
+    "RBA_b05": {
+      "method": "RBA (Freeman-style), budget 5.0%",
+      "recall_mean": 0.23581399443468412,
+      "recall_std": 0.02182011087201567,
+      "friction_mean": 0.04977047397274188,
+      "friction_std": 0.00022161265774798273
+    },
+    "ML_b05": {
+      "method": "ML advisory (XGBoost), budget 5.0%",
+      "recall_mean": 0.2969824556031453,
+      "recall_std": 0.04739122718710767,
+      "friction_mean": 0.043772874700688566,
+      "friction_std": 0.002665282774240948
+    },
+    "RBA_b10": {
+      "method": "RBA (Freeman-style), budget 10.0%",
+      "recall_mean": 0.3662933490519697,
+      "recall_std": 0.043164984403429654,
+      "friction_mean": 0.0999833735755438,
+      "friction_std": 0.0002884096854312689
+    },
+    "ML_b10": {
+      "method": "ML advisory (XGBoost), budget 10.0%",
+      "recall_mean": 0.3978181460940082,
+      "recall_std": 0.09051700548004357,
+      "friction_mean": 0.0961609375858308,
+      "friction_std": 0.002277618263070517
+    },
+    "RBA_b20": {
+      "method": "RBA (Freeman-style), budget 20.0%",
+      "recall_mean": 0.5232277301242818,
+      "recall_std": 0.06175285329834442,
+      "friction_mean": 0.19640387187099456,
+      "friction_std": 0.00021629113944923243
+    },
+    "ML_b20": {
+      "method": "ML advisory (XGBoost), budget 20.0%",
+      "recall_mean": 0.6361042533456327,
+      "recall_std": 0.0692978046394633,
+      "friction_mean": 0.19368433833534462,
+      "friction_std": 0.004566369760848047
+    },
+    "RBA_bm_B2": {
+      "method": "RBA (Freeman-style), budget 71.5%",
+      "recall_mean": 0.9862470862470862,
+      "recall_std": 0.01704024884148909,
+      "friction_mean": 0.7144423704306639,
+      "friction_std": 0.0012056681832427474
+    },
+    "ML_bm_B2": {
+      "method": "ML advisory (XGBoost), budget 71.5%",
+      "recall_mean": 0.9856960408684546,
+      "recall_std": 0.017537311768860152,
+      "friction_mean": 0.7144895685007008,
+      "friction_std": 0.0007839874750456755
+    },
+    "RBA_bm_B3": {
+      "method": "RBA (Freeman-style), budget 47.3%",
+      "recall_mean": 0.9166354718078855,
+      "recall_std": 0.03112399616113222,
+      "friction_mean": 0.4724884472537423,
+      "friction_std": 0.0004880505808907976
+    },
+    "ML_bm_B3": {
+      "method": "ML advisory (XGBoost), budget 47.3%",
+      "recall_mean": 0.9573542676990954,
+      "recall_std": 0.02782130720261606,
+      "friction_mean": 0.4723973080772902,
+      "friction_std": 0.001115842965519969
+    },
+    "B2_global_rule": {
+      "method": "B2 global rule",
+      "recall_mean": 0.9862470862470862,
+      "recall_std": 0.01704024884148909,
+      "friction_mean": 0.7146170551297225,
+      "friction_std": 0.0006364999107236203
+    },
+    "B3_selective_rule": {
+      "method": "B3 selective rule",
+      "recall_mean": 0.9105748657472794,
+      "recall_std": 0.028978728529066005,
+      "friction_mean": 0.47251342042884803,
+      "friction_std": 0.0003856186256622956
+    },
+    "B4_rule_plus_ml": {
+      "method": "B4 rule + ML advisory (tighten-only, 5% budget)",
+      "recall_mean": 0.9182671734395873,
+      "recall_std": 0.026020693013358902,
+      "friction_mean": 0.4726239203753636,
+      "friction_std": 0.00038882738654394687
+    }
+  },
+  "auc": {
+    "RBA_auc_roc_mean": 0.7832965563654268,
+    "RBA_auc_roc_std": 0.02618068316120709,
+    "ML_auc_roc_mean": 0.8494968458815247,
+    "ML_auc_roc_std": 0.017560007958081714
+  }
+}

@@ -1,0 +1,695 @@
+{
+  "seed": 20261217,
+  "elapsed_sec": 203.4,
+  "results": {
+    "v2_selected": {
+      "a": 2,
+      "b": 1,
+      "d": 0,
+      "val_recall": 0.9,
+      "val_friction": 0.32407851619842243,
+      "v1_B3_val_friction_budget": 0.47224372387648705
+    },
+    "frozen_modal_rule": {
+      "a": 2,
+      "b": 2,
+      "d": 0,
+      "val_friction": 0.3205631452739497
+    },
+    "v2_rule": {
+      "method": "v2 rule (validation-selected)",
+      "test_ato_recall": 0.7407407407407407,
+      "test_benign_friction": 0.32415846632010253,
+      "recall_ci95": [
+        0.55,
+        0.9
+      ],
+      "friction_ci95": [
+        0.32237123545404006,
+        0.3258682499213412
+      ]
+    },
+    "frozen_rule": {
+      "method": "frozen modal rule (2,2,0)",
+      "test_ato_recall": 0.7407407407407407,
+      "test_benign_friction": 0.32065665537560695,
+      "recall_ci95": [
+        0.5416666666666666,
+        0.8846153846153846
+      ],
+      "friction_ci95": [
+        0.3187918050818295,
+        0.3224642406615352
+      ]
+    },
+    "v1_B3_rule": {
+      "method": "v1 B3 rule",
+      "test_ato_recall": 0.7407407407407407,
+      "test_benign_friction": 0.4728406197303789,
+      "recall_ci95": [
+        0.5713095238095238,
+        0.9047619047619048
+      ],
+      "friction_ci95": [
+        0.4702537166551543,
+        0.47526627713769354
+      ]
+    },
+    "test_ato_n": 27,
+    "test_logins": 2506730,
+    "RBA_matched_v2": {
+      "method": "RBA matched to selected v2 friction",
+      "test_ato_recall": 0.6666666666666666,
+      "test_benign_friction": 0.324336389273081,
+      "recall_ci95": [
+        0.4760504201680672,
+        0.8422064777327933
+      ],
+      "friction_ci95": [
+        0.32261908054286953,
+        0.3259901290864936
+      ],
+      "tie_fraction_at_threshold": 0.4852357513462967
+    },
+    "ML_matched_v2": {
+      "method": "ML matched to selected v2 friction",
+      "test_ato_recall": 0.8148148148148148,
+      "test_benign_friction": 0.32460806086720284,
+      "recall_ci95": [
+        0.6666666666666666,
+        0.9545454545454546
+      ],
+      "friction_ci95": [
+        0.32292111711478255,
+        0.3262608121154471
+      ],
+      "tie_fraction_at_threshold": 0.8333333333333334
+    },
+    "RBA_matched_frozen": {
+      "method": "RBA matched to frozen-rule friction",
+      "test_ato_recall": 0.5555555555555556,
+      "test_benign_friction": 0.3210380328263859,
+      "recall_ci95": [
+        0.34994565217391305,
+        0.7391304347826086
+      ],
+      "friction_ci95": [
+        0.31948718564478995,
+        0.3225848703050214
+      ],
+      "tie_fraction_at_threshold": 0.47189761638525196
+    },
+    "ML_matched_frozen": {
+      "method": "ML matched to frozen-rule friction",
+      "test_ato_recall": 0.8148148148148148,
+      "test_benign_friction": 0.3210715429789648,
+      "recall_ci95": [
+        0.6521739130434783,
+        0.9524350649350648
+      ],
+      "friction_ci95": [
+        0.31929629645559743,
+        0.3227863210888664
+      ],
+      "tie_fraction_at_threshold": 1.0
+    }
+  },
+  "grid": [
+    {
+      "a": 1,
+      "b": 1,
+      "d": 0,
+      "val_recall": 0.9,
+      "val_friction": 0.47224372387648705,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "d": 1,
+      "val_recall": 0.4666666666666667,
+      "val_friction": 0.20868581756201948,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "d": 2,
+      "val_recall": 0.3,
+      "val_friction": 0.15353616804230727,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "d": 3,
+      "val_recall": 0.23333333333333334,
+      "val_friction": 0.11887018411132101,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "d": 5,
+      "val_recall": 0.16666666666666666,
+      "val_friction": 0.07747813710465037,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 1,
+      "d": 10,
+      "val_recall": 0.03333333333333333,
+      "val_friction": 0.03381057035946113,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "d": 0,
+      "val_recall": 0.8666666666666667,
+      "val_friction": 0.453052550308886,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "d": 1,
+      "val_recall": 0.43333333333333335,
+      "val_friction": 0.18949464399441848,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "d": 2,
+      "val_recall": 0.26666666666666666,
+      "val_friction": 0.13683067875970217,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "d": 3,
+      "val_recall": 0.2,
+      "val_friction": 0.10431260042136596,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "d": 5,
+      "val_recall": 0.13333333333333333,
+      "val_friction": 0.06609854444102811,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 2,
+      "d": 10,
+      "val_recall": 0.0,
+      "val_friction": 0.02719497327879424,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "d": 0,
+      "val_recall": 0.6666666666666666,
+      "val_friction": 0.3687865370266462,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "d": 1,
+      "val_recall": 0.23333333333333334,
+      "val_friction": 0.10522863071217865,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "d": 2,
+      "val_recall": 0.1,
+      "val_friction": 0.0684745603194182,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "d": 3,
+      "val_recall": 0.06666666666666667,
+      "val_friction": 0.04848380436910956,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "d": 5,
+      "val_recall": 0.03333333333333333,
+      "val_friction": 0.027849394570576405,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 3,
+      "d": 10,
+      "val_recall": 0.0,
+      "val_friction": 0.009896875806312036,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "d": 0,
+      "val_recall": 0.6,
+      "val_friction": 0.3025452242599277,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "d": 1,
+      "val_recall": 0.16666666666666666,
+      "val_friction": 0.03898731794546011,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "d": 2,
+      "val_recall": 0.06666666666666667,
+      "val_friction": 0.01921230966051048,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "d": 3,
+      "val_recall": 0.06666666666666667,
+      "val_friction": 0.011084883745507085,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "d": 5,
+      "val_recall": 0.03333333333333333,
+      "val_friction": 0.004836177334212276,
+      "feasible": true
+    },
+    {
+      "a": 1,
+      "b": 4,
+      "d": 10,
+      "val_recall": 0.0,
+      "val_friction": 0.0012175187104271526,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "d": 0,
+      "val_recall": 0.9,
+      "val_friction": 0.32407851619842243,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "d": 1,
+      "val_recall": 0.4666666666666667,
+      "val_friction": 0.06052060988395487,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "d": 2,
+      "val_recall": 0.3,
+      "val_friction": 0.03487734486008106,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "d": 3,
+      "val_recall": 0.23333333333333334,
+      "val_friction": 0.022669855425136557,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "d": 5,
+      "val_recall": 0.16666666666666666,
+      "val_friction": 0.011762036307022088,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 1,
+      "d": 10,
+      "val_recall": 0.03333333333333333,
+      "val_friction": 0.0038391918196142146,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "d": 0,
+      "val_recall": 0.8666666666666667,
+      "val_friction": 0.3205631452739497,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "d": 1,
+      "val_recall": 0.43333333333333335,
+      "val_friction": 0.05700523895948211,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "d": 2,
+      "val_recall": 0.26666666666666666,
+      "val_friction": 0.032312300528123165,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "d": 3,
+      "val_recall": 0.2,
+      "val_friction": 0.020746869764579817,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "d": 5,
+      "val_recall": 0.13333333333333333,
+      "val_friction": 0.010539333271919025,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 2,
+      "d": 10,
+      "val_recall": 0.0,
+      "val_friction": 0.0033044087895838146,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "d": 0,
+      "val_recall": 0.6666666666666666,
+      "val_friction": 0.3021001699262111,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "d": 1,
+      "val_recall": 0.23333333333333334,
+      "val_friction": 0.03854226361174353,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "d": 2,
+      "val_recall": 0.1,
+      "val_friction": 0.01969485064957594,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "d": 3,
+      "val_recall": 0.06666666666666667,
+      "val_friction": 0.011810290405928634,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "d": 5,
+      "val_recall": 0.03333333333333333,
+      "val_friction": 0.005480229976642623,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 3,
+      "d": 10,
+      "val_recall": 0.0,
+      "val_friction": 0.0015182095416299277,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "d": 0,
+      "val_recall": 0.6,
+      "val_friction": 0.28281089298397366,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "d": 1,
+      "val_recall": 0.16666666666666666,
+      "val_friction": 0.019252986669506082,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "d": 2,
+      "val_recall": 0.06666666666666667,
+      "val_friction": 0.007953551641257495,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "d": 3,
+      "val_recall": 0.06666666666666667,
+      "val_friction": 0.004066903311148412,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "d": 5,
+      "val_recall": 0.03333333333333333,
+      "val_friction": 0.0015305721620109437,
+      "feasible": true
+    },
+    {
+      "a": 2,
+      "b": 4,
+      "d": 10,
+      "val_recall": 0.0,
+      "val_friction": 0.0003493437243151607,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "d": 0,
+      "val_recall": 0.8666666666666667,
+      "val_friction": 0.26764275536487875,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "d": 1,
+      "val_recall": 0.43333333333333335,
+      "val_friction": 0.004084849050411177,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "d": 2,
+      "val_recall": 0.26666666666666666,
+      "val_friction": 0.002279108886371168,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "d": 3,
+      "val_recall": 0.2,
+      "val_friction": 0.0015106324517189826,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "d": 5,
+      "val_recall": 0.13333333333333333,
+      "val_friction": 0.0008621930730244034,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 1,
+      "d": 10,
+      "val_recall": 0.03333333333333333,
+      "val_friction": 0.00033418954449327017,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "d": 0,
+      "val_recall": 0.8333333333333334,
+      "val_friction": 0.267379152394819,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "d": 1,
+      "val_recall": 0.4,
+      "val_friction": 0.0038212460803514494,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "d": 2,
+      "val_recall": 0.23333333333333334,
+      "val_friction": 0.0020896816385975363,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "d": 3,
+      "val_recall": 0.16666666666666666,
+      "val_friction": 0.0013614834187351125,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "d": 5,
+      "val_recall": 0.1,
+      "val_friction": 0.0007597029621237227,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "d": 10,
+      "val_recall": 0.0,
+      "val_friction": 0.00028314388614584943,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "d": 0,
+      "val_recall": 0.6666666666666666,
+      "val_friction": 0.2660033123846737,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "d": 1,
+      "val_recall": 0.23333333333333334,
+      "val_friction": 0.0024454060702061246,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "d": 2,
+      "val_recall": 0.1,
+      "val_friction": 0.0011553068143162334,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "d": 3,
+      "val_recall": 0.06666666666666667,
+      "val_friction": 0.0006875212108668231,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "d": 5,
+      "val_recall": 0.03333333333333333,
+      "val_friction": 0.0003365823097283055,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 3,
+      "d": 10,
+      "val_recall": 0.0,
+      "val_friction": 0.0001088708181941083,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "d": 0,
+      "val_recall": 0.6,
+      "val_friction": 0.2649939642496946,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "d": 1,
+      "val_recall": 0.16666666666666666,
+      "val_friction": 0.0014360579352270474,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "d": 2,
+      "val_recall": 0.06666666666666667,
+      "val_friction": 0.0005587106823807536,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "d": 3,
+      "val_recall": 0.06666666666666667,
+      "val_friction": 0.0002843402687633671,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "d": 5,
+      "val_recall": 0.03333333333333333,
+      "val_friction": 0.00010687684716491217,
+      "feasible": true
+    },
+    {
+      "a": 3,
+      "b": 4,
+      "d": 10,
+      "val_recall": 0.0,
+      "val_friction": 2.7516800202906492e-05,
+      "feasible": true
+    }
+  ]
+}

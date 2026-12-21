@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-12-19T02:21:35.742409+00:00",
+  "mode": "B3",
+  "transport": "http://127.0.0.1:18080",
+  "n": 6,
+  "statuses": [
+    200,
+    200,
+    200,
+    200,
+    200,
+    200
+  ],
+  "commits": 6,
+  "elapsed_ms": 650.5340000148863,
+  "ledger_before": 0,
+  "ledger_after": 12,
+  "ledger_delta": 12,
+  "note": "Concurrent legitimate executes after verified approvals. Synthetic accounts only."
+}

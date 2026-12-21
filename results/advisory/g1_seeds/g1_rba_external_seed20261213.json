@@ -1,0 +1,286 @@
+{
+  "seed": 20261213,
+  "dataset": "Login Data Set for Risk-Based Authentication (Wiefling et al., CC BY 4.0); synthesized",
+  "scope": "successful logins only; label = Is Account Takeover",
+  "n_successful_logins": 12541442,
+  "n_ato_total": 140,
+  "split_counts": {
+    "test": {
+      "logins": 2506089,
+      "ato": 21
+    },
+    "train": {
+      "logins": 7521718,
+      "ato": 93
+    },
+    "val": {
+      "logins": 2513635,
+      "ato": 26
+    }
+  },
+  "friction_budgets_validation": [
+    0.01,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "threshold_rule": "flag if score > tau; tau = validation benign quantile (method='higher')",
+  "weights": {
+    "ip": 0.6,
+    "asn": 0.3,
+    "country": 0.1,
+    "ua": 0.53,
+    "browser": 0.27,
+    "os": 0.19,
+    "dev": 0.01
+  },
+  "assumptions": [
+    "Freeman weights used as exponents on probability ratios",
+    "p(u|attack)/p(u|legit) user term omitted (no attack data)",
+    "No prior history -> p(FV|u) set to global p(FV) (neutral)",
+    "Global p(FV) estimated on training users only",
+    "Attack-IP label not used as a feature for any method"
+  ],
+  "results": {
+    "RBA_b01": {
+      "method": "RBA (Freeman-style), budget 1.0%",
+      "test_ato_recall": 0.047619047619047616,
+      "test_benign_friction": 0.0101916627960614,
+      "recall_ci95": [
+        0.0,
+        0.1579473684210526
+      ],
+      "friction_ci95": [
+        0.009977643463336938,
+        0.01039182696617249
+      ],
+      "budget": 0.01,
+      "threshold_logS": 4.088316380158837,
+      "val_friction": 0.00999916852621072
+    },
+    "ML_b01": {
+      "method": "ML advisory (XGBoost), budget 1.0%",
+      "test_ato_recall": 0.23809523809523808,
+      "test_benign_friction": 0.0028387098833710816,
+      "recall_ci95": [
+        0.058823529411764705,
+        0.42857142857142855
+      ],
+      "friction_ci95": [
+        0.002766775490014539,
+        0.002907580174835117
+      ],
+      "budget": 0.01,
+      "threshold_prob": 0.8002530932426453,
+      "val_friction": 0.0028226347057159645
+    },
+    "RBA_b05": {
+      "method": "RBA (Freeman-style), budget 5.0%",
+      "test_ato_recall": 0.23809523809523808,
+      "test_benign_friction": 0.05019696193399381,
+      "recall_ci95": [
+        0.0625,
+        0.43767361111111097
+      ],
+      "friction_ci95": [
+        0.049757220437999364,
+        0.05065079150126639
+      ],
+      "budget": 0.05,
+      "threshold_logS": 2.6049547665438215,
+      "val_friction": 0.049664844452737084
+    },
+    "ML_b05": {
+      "method": "ML advisory (XGBoost), budget 5.0%",
+      "test_ato_recall": 0.2857142857142857,
+      "test_benign_friction": 0.04040832092345459,
+      "recall_ci95": [
+        0.09090909090909091,
+        0.5
+      ],
+      "friction_ci95": [
+        0.040088958352343426,
+        0.04070782608675711
+      ],
+      "budget": 0.05,
+      "threshold_prob": 0.7410303354263306,
+      "val_friction": 0.04034517699451267
+    },
+    "RBA_b10": {
+      "method": "RBA (Freeman-style), budget 10.0%",
+      "test_ato_recall": 0.3333333333333333,
+      "test_benign_friction": 0.100296560189109,
+      "recall_ci95": [
+        0.1426948051948052,
+        0.55
+      ],
+      "friction_ci95": [
+        0.09964511669795406,
+        0.10091572184567825
+      ],
+      "budget": 0.1,
+      "threshold_logS": 1.6816719896218124,
+      "val_friction": 0.09991410756406426
+    },
+    "ML_b10": {
+      "method": "ML advisory (XGBoost), budget 10.0%",
+      "test_ato_recall": 0.3333333333333333,
+      "test_benign_friction": 0.0982331684535296,
+      "recall_ci95": [
+        0.1332608695652174,
+        0.5455278592375365
+      ],
+      "friction_ci95": [
+        0.09761932201671057,
+        0.09882304642119671
+      ],
+      "budget": 0.1,
+      "threshold_prob": 0.5961170196533203,
+      "val_friction": 0.09827741705253283
+    },
+    "RBA_b20": {
+      "method": "RBA (Freeman-style), budget 20.0%",
+      "test_ato_recall": 0.5238095238095238,
+      "test_benign_friction": 0.1963127097907958,
+      "recall_ci95": [
+        0.3,
+        0.75
+      ],
+      "friction_ci95": [
+        0.19529715810718892,
+        0.1973177284579728
+      ],
+      "budget": 0.2,
+      "threshold_logS": 0.0,
+      "val_friction": 0.19612238816776992
+    },
+    "ML_b20": {
+      "method": "ML advisory (XGBoost), budget 20.0%",
+      "test_ato_recall": 0.5714285714285714,
+      "test_benign_friction": 0.1872953966133401,
+      "recall_ci95": [
+        0.35286764705882356,
+        0.8
+      ],
+      "friction_ci95": [
+        0.18624626350919377,
+        0.1882819326556622
+      ],
+      "budget": 0.2,
+      "threshold_prob": 0.3900977671146393,
+      "val_friction": 0.18678123765470286
+    },
+    "RBA_bm_B2": {
+      "method": "RBA (Freeman-style), budget 71.4%",
+      "test_ato_recall": 1.0,
+      "test_benign_friction": 0.7128856838681153,
+      "recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "friction_ci95": [
+        0.7108602269642863,
+        0.714872045295765
+      ],
+      "budget": 0.713644405315226,
+      "threshold_logS": -9.591891288848004,
+      "val_friction": 0.7136197395855919
+    },
+    "ML_bm_B2": {
+      "method": "ML advisory (XGBoost), budget 71.4%",
+      "test_ato_recall": 1.0,
+      "test_benign_friction": 0.7151390145838022,
+      "recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "friction_ci95": [
+        0.713755701217019,
+        0.7166005230331308
+      ],
+      "budget": 0.713644405315226,
+      "threshold_prob": 0.0005056674126535654,
+      "val_friction": 0.7136404269717367
+    },
+    "RBA_bm_B3": {
+      "method": "RBA (Freeman-style), budget 47.2%",
+      "test_ato_recall": 0.9047619047619048,
+      "test_benign_friction": 0.47247680430060157,
+      "recall_ci95": [
+        0.76,
+        1.0
+      ],
+      "friction_ci95": [
+        0.47045597729755995,
+        0.47446956356557635
+      ],
+      "budget": 0.4716035787586693,
+      "threshold_logS": -0.6746061216011288,
+      "val_friction": 0.47160318092432035
+    },
+    "ML_bm_B3": {
+      "method": "ML advisory (XGBoost), budget 47.2%",
+      "test_ato_recall": 1.0,
+      "test_benign_friction": 0.47322857959161524,
+      "recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "friction_ci95": [
+        0.4715422268779628,
+        0.47483278345590785
+      ],
+      "budget": 0.4716035787586693,
+      "threshold_prob": 0.0018828946631401777,
+      "val_friction": 0.47160318092432035
+    },
+    "RBA_auc": {
+      "test_auc_roc": 0.7908247292647477,
+      "test_auc_pr": 3.1504028088366995e-05
+    },
+    "ML_auc": {
+      "test_auc_roc": 0.8551974742143963,
+      "test_auc_pr": 0.00034398090106815317
+    },
+    "B2_global_rule": {
+      "method": "B2 global rule",
+      "test_ato_recall": 1.0,
+      "test_benign_friction": 0.7150396557475694,
+      "recall_ci95": [
+        1.0,
+        1.0
+      ],
+      "friction_ci95": [
+        0.7125771092983221,
+        0.7174230549673621
+      ]
+    },
+    "B3_selective_rule": {
+      "method": "B3 selective rule",
+      "test_ato_recall": 0.9047619047619048,
+      "test_benign_friction": 0.47292252245350086,
+      "recall_ci95": [
+        0.75,
+        1.0
+      ],
+      "friction_ci95": [
+        0.47078217997045796,
+        0.47505078816960394
+      ]
+    },
+    "B4_rule_plus_ml": {
+      "method": "B4 rule + ML advisory (tighten-only, 5% budget)",
+      "test_ato_recall": 0.9047619047619048,
+      "test_benign_friction": 0.4730593902479901,
+      "recall_ci95": [
+        0.7646358543417366,
+        1.0
+      ],
+      "friction_ci95": [
+        0.47083778017167766,
+        0.475287818362896
+      ]
+    }
+  },
+  "elapsed_sec": 288.0
+}

@@ -1,0 +1,51 @@
+{
+  "generated_at": "2026-12-19T14:00:42.753121+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14"
+  },
+  "note": "In-process library measurement. The gateway still accepts only ML-DSA-44/65. This is not an ECDSA gateway comparison and not a selective-revalidation result.",
+  "results": [
+    {
+      "algorithm": "ECDSA-P256-SHA256",
+      "n_iters": 30,
+      "sig_bytes": 71,
+      "sig_bytes_note": "DER length from cryptography; not a fixed-size encoding.",
+      "keygen": {
+        "p50_ms": 0.014800054486840963,
+        "p95_ms": 0.041889958083629546,
+        "mean_ms": 0.05934333118299643
+      },
+      "sign": {
+        "p50_ms": 0.019700033590197563,
+        "p95_ms": 0.03966001677326858,
+        "mean_ms": 0.23987667712693414
+      },
+      "verify": {
+        "p50_ms": 0.04689994966611266,
+        "p95_ms": 0.05337505717761814,
+        "mean_ms": 0.06440666814645131
+      }
+    },
+    {
+      "algorithm": "ML-DSA-44",
+      "n_iters": 30,
+      "sig_bytes": 2420,
+      "keygen": {
+        "p50_ms": 0.04125002305954695,
+        "p95_ms": 0.06622998625971377,
+        "mean_ms": 0.047746673226356506
+      },
+      "sign": {
+        "p50_ms": 0.0906999921426177,
+        "p95_ms": 0.22655996726825825,
+        "mean_ms": 0.11167331831529737
+      },
+      "verify": {
+        "p50_ms": 0.02500001573935151,
+        "p95_ms": 0.030529999639838934,
+        "mean_ms": 0.02595334469030301
+      }
+    }
+  ]
+}

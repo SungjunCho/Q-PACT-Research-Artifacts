@@ -1,0 +1,665 @@
+{
+  "experiment_id": "E5_RISK_INGEST_EXECUTE_RACE",
+  "generated_at": "2026-12-20T00:36:18.749683+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14",
+    "mode": "B3",
+    "accounts": "synthetic",
+    "transport": "in-process TestClient for setup; independent DB sessions for ingest and execute"
+  },
+  "protocol": "docs/06_RISK_INGEST_EXECUTE_RACE_PROTOCOL.md",
+  "mode": "B3",
+  "ordered_repeats": 3,
+  "concurrent_trials": 10,
+  "ordered": [
+    {
+      "repeat": 0,
+      "cases": [
+        {
+          "id": "OA",
+          "kind": "sequential",
+          "ingest_epoch": 2,
+          "execute": {
+            "http_status": 409,
+            "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+            "replayed": false,
+            "approval_id": "3f524d3c-acba-4204-ace3-f4aeef976c52"
+          },
+          "before": {
+            "ledger": 0,
+            "epoch": 1,
+            "events": 1,
+            "approvals": {
+              "3f524d3c-acba-4204-ace3-f4aeef976c52": "VERIFIED"
+            }
+          },
+          "after": {
+            "ledger": 0,
+            "epoch": 2,
+            "events": 2,
+            "approvals": {
+              "3f524d3c-acba-4204-ace3-f4aeef976c52": "REVOKED"
+            }
+          },
+          "contract_match": true
+        },
+        {
+          "id": "OB",
+          "kind": "sequential",
+          "execute_a": {
+            "http_status": 200,
+            "reason_code": null,
+            "replayed": false,
+            "approval_id": "5efa826f-f113-4e97-85db-cf6a9b26cea2"
+          },
+          "ingest_epoch": 2,
+          "execute_b": {
+            "http_status": 409,
+            "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+            "replayed": false,
+            "approval_id": "d5214dd9-627c-49b9-b75d-19f40f0770e1"
+          },
+          "before": {
+            "ledger": 0,
+            "epoch": 1,
+            "events": 1,
+            "approvals": {
+              "5efa826f-f113-4e97-85db-cf6a9b26cea2": "VERIFIED",
+              "d5214dd9-627c-49b9-b75d-19f40f0770e1": "VERIFIED"
+            }
+          },
+          "after_a": {
+            "ledger": 2,
+            "epoch": 1,
+            "events": 1,
+            "approvals": {
+              "5efa826f-f113-4e97-85db-cf6a9b26cea2": "COMMITTED",
+              "d5214dd9-627c-49b9-b75d-19f40f0770e1": "VERIFIED"
+            }
+          },
+          "after_ingest": {
+            "ledger": 2,
+            "epoch": 2,
+            "events": 2,
+            "approvals": {
+              "5efa826f-f113-4e97-85db-cf6a9b26cea2": "COMMITTED",
+              "d5214dd9-627c-49b9-b75d-19f40f0770e1": "VERIFIED"
+            }
+          },
+          "after_b": {
+            "ledger": 2,
+            "epoch": 2,
+            "events": 2,
+            "approvals": {
+              "5efa826f-f113-4e97-85db-cf6a9b26cea2": "COMMITTED",
+              "d5214dd9-627c-49b9-b75d-19f40f0770e1": "REVOKED"
+            }
+          },
+          "contract_match": true
+        },
+        {
+          "id": "OD",
+          "kind": "sequential",
+          "execute_old_after_high": {
+            "http_status": 409,
+            "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+            "replayed": false,
+            "approval_id": "02dcdfe7-1279-432b-84ff-09bf9cccb171"
+          },
+          "reissue_status": 201,
+          "old_status_after_reissue": "REVOKED",
+          "old_execute_status": 410,
+          "old_execute_reason": "APPROVAL_STATUS_REVOKED",
+          "new_approval_id": "f5afc256-14a7-4802-9424-dffc583ea276",
+          "after": {
+            "ledger": 0,
+            "epoch": 2,
+            "events": 2,
+            "approvals": {
+              "02dcdfe7-1279-432b-84ff-09bf9cccb171": "REVOKED",
+              "f5afc256-14a7-4802-9424-dffc583ea276": "ISSUED"
+            }
+          },
+          "contract_match": true
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "cases": [
+        {
+          "id": "OA",
+          "kind": "sequential",
+          "ingest_epoch": 2,
+          "execute": {
+            "http_status": 409,
+            "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+            "replayed": false,
+            "approval_id": "695d741f-9762-4f87-9749-41feb5fe3150"
+          },
+          "before": {
+            "ledger": 0,
+            "epoch": 1,
+            "events": 1,
+            "approvals": {
+              "695d741f-9762-4f87-9749-41feb5fe3150": "VERIFIED"
+            }
+          },
+          "after": {
+            "ledger": 0,
+            "epoch": 2,
+            "events": 2,
+            "approvals": {
+              "695d741f-9762-4f87-9749-41feb5fe3150": "REVOKED"
+            }
+          },
+          "contract_match": true
+        },
+        {
+          "id": "OB",
+          "kind": "sequential",
+          "execute_a": {
+            "http_status": 200,
+            "reason_code": null,
+            "replayed": false,
+            "approval_id": "a3103c1d-c3c6-4a24-886a-ce8c9c8945fa"
+          },
+          "ingest_epoch": 2,
+          "execute_b": {
+            "http_status": 409,
+            "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+            "replayed": false,
+            "approval_id": "70f6705c-8dae-4e3f-8056-77dfa7bed30a"
+          },
+          "before": {
+            "ledger": 0,
+            "epoch": 1,
+            "events": 1,
+            "approvals": {
+              "a3103c1d-c3c6-4a24-886a-ce8c9c8945fa": "VERIFIED",
+              "70f6705c-8dae-4e3f-8056-77dfa7bed30a": "VERIFIED"
+            }
+          },
+          "after_a": {
+            "ledger": 2,
+            "epoch": 1,
+            "events": 1,
+            "approvals": {
+              "a3103c1d-c3c6-4a24-886a-ce8c9c8945fa": "COMMITTED",
+              "70f6705c-8dae-4e3f-8056-77dfa7bed30a": "VERIFIED"
+            }
+          },
+          "after_ingest": {
+            "ledger": 2,
+            "epoch": 2,
+            "events": 2,
+            "approvals": {
+              "a3103c1d-c3c6-4a24-886a-ce8c9c8945fa": "COMMITTED",
+              "70f6705c-8dae-4e3f-8056-77dfa7bed30a": "VERIFIED"
+            }
+          },
+          "after_b": {
+            "ledger": 2,
+            "epoch": 2,
+            "events": 2,
+            "approvals": {
+              "a3103c1d-c3c6-4a24-886a-ce8c9c8945fa": "COMMITTED",
+              "70f6705c-8dae-4e3f-8056-77dfa7bed30a": "REVOKED"
+            }
+          },
+          "contract_match": true
+        },
+        {
+          "id": "OD",
+          "kind": "sequential",
+          "execute_old_after_high": {
+            "http_status": 409,
+            "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+            "replayed": false,
+            "approval_id": "edccee03-caa6-4ca6-8cf5-f935d904acd5"
+          },
+          "reissue_status": 201,
+          "old_status_after_reissue": "REVOKED",
+          "old_execute_status": 410,
+          "old_execute_reason": "APPROVAL_STATUS_REVOKED",
+          "new_approval_id": "818516b0-8459-42b6-a850-349ca905e27d",
+          "after": {
+            "ledger": 0,
+            "epoch": 2,
+            "events": 2,
+            "approvals": {
+              "edccee03-caa6-4ca6-8cf5-f935d904acd5": "REVOKED",
+              "818516b0-8459-42b6-a850-349ca905e27d": "ISSUED"
+            }
+          },
+          "contract_match": true
+        }
+      ]
+    },
+    {
+      "repeat": 2,
+      "cases": [
+        {
+          "id": "OA",
+          "kind": "sequential",
+          "ingest_epoch": 2,
+          "execute": {
+            "http_status": 409,
+            "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+            "replayed": false,
+            "approval_id": "bf9c2897-9205-4bff-a67f-9f1dc29cb97b"
+          },
+          "before": {
+            "ledger": 0,
+            "epoch": 1,
+            "events": 1,
+            "approvals": {
+              "bf9c2897-9205-4bff-a67f-9f1dc29cb97b": "VERIFIED"
+            }
+          },
+          "after": {
+            "ledger": 0,
+            "epoch": 2,
+            "events": 2,
+            "approvals": {
+              "bf9c2897-9205-4bff-a67f-9f1dc29cb97b": "REVOKED"
+            }
+          },
+          "contract_match": true
+        },
+        {
+          "id": "OB",
+          "kind": "sequential",
+          "execute_a": {
+            "http_status": 200,
+            "reason_code": null,
+            "replayed": false,
+            "approval_id": "21dc34c8-ef8c-4b96-8120-8da0f41afe74"
+          },
+          "ingest_epoch": 2,
+          "execute_b": {
+            "http_status": 409,
+            "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+            "replayed": false,
+            "approval_id": "d5d00201-deda-46a7-9b77-edb54d4631d0"
+          },
+          "before": {
+            "ledger": 0,
+            "epoch": 1,
+            "events": 1,
+            "approvals": {
+              "21dc34c8-ef8c-4b96-8120-8da0f41afe74": "VERIFIED",
+              "d5d00201-deda-46a7-9b77-edb54d4631d0": "VERIFIED"
+            }
+          },
+          "after_a": {
+            "ledger": 2,
+            "epoch": 1,
+            "events": 1,
+            "approvals": {
+              "21dc34c8-ef8c-4b96-8120-8da0f41afe74": "COMMITTED",
+              "d5d00201-deda-46a7-9b77-edb54d4631d0": "VERIFIED"
+            }
+          },
+          "after_ingest": {
+            "ledger": 2,
+            "epoch": 2,
+            "events": 2,
+            "approvals": {
+              "21dc34c8-ef8c-4b96-8120-8da0f41afe74": "COMMITTED",
+              "d5d00201-deda-46a7-9b77-edb54d4631d0": "VERIFIED"
+            }
+          },
+          "after_b": {
+            "ledger": 2,
+            "epoch": 2,
+            "events": 2,
+            "approvals": {
+              "21dc34c8-ef8c-4b96-8120-8da0f41afe74": "COMMITTED",
+              "d5d00201-deda-46a7-9b77-edb54d4631d0": "REVOKED"
+            }
+          },
+          "contract_match": true
+        },
+        {
+          "id": "OD",
+          "kind": "sequential",
+          "execute_old_after_high": {
+            "http_status": 409,
+            "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+            "replayed": false,
+            "approval_id": "2cb55a08-a193-476f-b732-766335b1977d"
+          },
+          "reissue_status": 201,
+          "old_status_after_reissue": "REVOKED",
+          "old_execute_status": 410,
+          "old_execute_reason": "APPROVAL_STATUS_REVOKED",
+          "new_approval_id": "eab70d08-5759-4589-86a2-0f32d070ccce",
+          "after": {
+            "ledger": 0,
+            "epoch": 2,
+            "events": 2,
+            "approvals": {
+              "2cb55a08-a193-476f-b732-766335b1977d": "REVOKED",
+              "eab70d08-5759-4589-86a2-0f32d070ccce": "ISSUED"
+            }
+          },
+          "contract_match": true
+        }
+      ]
+    }
+  ],
+  "concurrent": [
+    {
+      "id": "OC",
+      "kind": "concurrent",
+      "trial": 0,
+      "order": "ingest_first",
+      "ingest_epoch": 2,
+      "execute": {
+        "http_status": 409,
+        "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+        "replayed": false,
+        "approval_id": "43d11afe-3e10-4c11-a804-da6056bca0b6"
+      },
+      "before": {
+        "ledger": 0,
+        "epoch": 1,
+        "events": 1,
+        "approvals": {
+          "43d11afe-3e10-4c11-a804-da6056bca0b6": "VERIFIED"
+        }
+      },
+      "after": {
+        "ledger": 0,
+        "epoch": 2,
+        "events": 2,
+        "approvals": {
+          "43d11afe-3e10-4c11-a804-da6056bca0b6": "REVOKED"
+        }
+      },
+      "contract_match": true
+    },
+    {
+      "id": "OC",
+      "kind": "concurrent",
+      "trial": 1,
+      "order": "ingest_first",
+      "ingest_epoch": 2,
+      "execute": {
+        "http_status": 409,
+        "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+        "replayed": false,
+        "approval_id": "4a8c2381-2ec0-459f-97f0-eec744f10dd9"
+      },
+      "before": {
+        "ledger": 0,
+        "epoch": 1,
+        "events": 1,
+        "approvals": {
+          "4a8c2381-2ec0-459f-97f0-eec744f10dd9": "VERIFIED"
+        }
+      },
+      "after": {
+        "ledger": 0,
+        "epoch": 2,
+        "events": 2,
+        "approvals": {
+          "4a8c2381-2ec0-459f-97f0-eec744f10dd9": "REVOKED"
+        }
+      },
+      "contract_match": true
+    },
+    {
+      "id": "OC",
+      "kind": "concurrent",
+      "trial": 2,
+      "order": "ingest_first",
+      "ingest_epoch": 2,
+      "execute": {
+        "http_status": 409,
+        "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+        "replayed": false,
+        "approval_id": "56a61ed2-37f4-4de9-9d1b-3000290e7906"
+      },
+      "before": {
+        "ledger": 0,
+        "epoch": 1,
+        "events": 1,
+        "approvals": {
+          "56a61ed2-37f4-4de9-9d1b-3000290e7906": "VERIFIED"
+        }
+      },
+      "after": {
+        "ledger": 0,
+        "epoch": 2,
+        "events": 2,
+        "approvals": {
+          "56a61ed2-37f4-4de9-9d1b-3000290e7906": "REVOKED"
+        }
+      },
+      "contract_match": true
+    },
+    {
+      "id": "OC",
+      "kind": "concurrent",
+      "trial": 3,
+      "order": "ingest_first",
+      "ingest_epoch": 2,
+      "execute": {
+        "http_status": 409,
+        "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+        "replayed": false,
+        "approval_id": "b5b26f6d-5192-436e-8a71-a93ecbe4de14"
+      },
+      "before": {
+        "ledger": 0,
+        "epoch": 1,
+        "events": 1,
+        "approvals": {
+          "b5b26f6d-5192-436e-8a71-a93ecbe4de14": "VERIFIED"
+        }
+      },
+      "after": {
+        "ledger": 0,
+        "epoch": 2,
+        "events": 2,
+        "approvals": {
+          "b5b26f6d-5192-436e-8a71-a93ecbe4de14": "REVOKED"
+        }
+      },
+      "contract_match": true
+    },
+    {
+      "id": "OC",
+      "kind": "concurrent",
+      "trial": 4,
+      "order": "ingest_first",
+      "ingest_epoch": 2,
+      "execute": {
+        "http_status": 409,
+        "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+        "replayed": false,
+        "approval_id": "4b6772c4-0752-44aa-a36a-daeb97ed351a"
+      },
+      "before": {
+        "ledger": 0,
+        "epoch": 1,
+        "events": 1,
+        "approvals": {
+          "4b6772c4-0752-44aa-a36a-daeb97ed351a": "VERIFIED"
+        }
+      },
+      "after": {
+        "ledger": 0,
+        "epoch": 2,
+        "events": 2,
+        "approvals": {
+          "4b6772c4-0752-44aa-a36a-daeb97ed351a": "REVOKED"
+        }
+      },
+      "contract_match": true
+    },
+    {
+      "id": "OC",
+      "kind": "concurrent",
+      "trial": 5,
+      "order": "ingest_first",
+      "ingest_epoch": 2,
+      "execute": {
+        "http_status": 409,
+        "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+        "replayed": false,
+        "approval_id": "29dbf4bd-7d03-47d6-9310-f4068346a04b"
+      },
+      "before": {
+        "ledger": 0,
+        "epoch": 1,
+        "events": 1,
+        "approvals": {
+          "29dbf4bd-7d03-47d6-9310-f4068346a04b": "VERIFIED"
+        }
+      },
+      "after": {
+        "ledger": 0,
+        "epoch": 2,
+        "events": 2,
+        "approvals": {
+          "29dbf4bd-7d03-47d6-9310-f4068346a04b": "REVOKED"
+        }
+      },
+      "contract_match": true
+    },
+    {
+      "id": "OC",
+      "kind": "concurrent",
+      "trial": 6,
+      "order": "ingest_first",
+      "ingest_epoch": 2,
+      "execute": {
+        "http_status": 409,
+        "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+        "replayed": false,
+        "approval_id": "f4afd183-beaa-4a31-9c63-6343071c949b"
+      },
+      "before": {
+        "ledger": 0,
+        "epoch": 1,
+        "events": 1,
+        "approvals": {
+          "f4afd183-beaa-4a31-9c63-6343071c949b": "VERIFIED"
+        }
+      },
+      "after": {
+        "ledger": 0,
+        "epoch": 2,
+        "events": 2,
+        "approvals": {
+          "f4afd183-beaa-4a31-9c63-6343071c949b": "REVOKED"
+        }
+      },
+      "contract_match": true
+    },
+    {
+      "id": "OC",
+      "kind": "concurrent",
+      "trial": 7,
+      "order": "ingest_first",
+      "ingest_epoch": 2,
+      "execute": {
+        "http_status": 409,
+        "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+        "replayed": false,
+        "approval_id": "32259b9c-de81-4fc7-926c-c7b1e9f01a12"
+      },
+      "before": {
+        "ledger": 0,
+        "epoch": 1,
+        "events": 1,
+        "approvals": {
+          "32259b9c-de81-4fc7-926c-c7b1e9f01a12": "VERIFIED"
+        }
+      },
+      "after": {
+        "ledger": 0,
+        "epoch": 2,
+        "events": 2,
+        "approvals": {
+          "32259b9c-de81-4fc7-926c-c7b1e9f01a12": "REVOKED"
+        }
+      },
+      "contract_match": true
+    },
+    {
+      "id": "OC",
+      "kind": "concurrent",
+      "trial": 8,
+      "order": "ingest_first",
+      "ingest_epoch": 2,
+      "execute": {
+        "http_status": 409,
+        "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+        "replayed": false,
+        "approval_id": "8d662fae-04c7-4c89-a5fa-150333982905"
+      },
+      "before": {
+        "ledger": 0,
+        "epoch": 1,
+        "events": 1,
+        "approvals": {
+          "8d662fae-04c7-4c89-a5fa-150333982905": "VERIFIED"
+        }
+      },
+      "after": {
+        "ledger": 0,
+        "epoch": 2,
+        "events": 2,
+        "approvals": {
+          "8d662fae-04c7-4c89-a5fa-150333982905": "REVOKED"
+        }
+      },
+      "contract_match": true
+    },
+    {
+      "id": "OC",
+      "kind": "concurrent",
+      "trial": 9,
+      "order": "ingest_first",
+      "ingest_epoch": 2,
+      "execute": {
+        "http_status": 409,
+        "reason_code": "RELEVANT_RISK_CHANGE_REAUTH_REQUIRED",
+        "replayed": false,
+        "approval_id": "bb85217c-baa7-43e6-b751-4f2ea0b07898"
+      },
+      "before": {
+        "ledger": 0,
+        "epoch": 1,
+        "events": 1,
+        "approvals": {
+          "bb85217c-baa7-43e6-b751-4f2ea0b07898": "VERIFIED"
+        }
+      },
+      "after": {
+        "ledger": 0,
+        "epoch": 2,
+        "events": 2,
+        "approvals": {
+          "bb85217c-baa7-43e6-b751-4f2ea0b07898": "REVOKED"
+        }
+      },
+      "contract_match": true
+    }
+  ],
+  "summary": {
+    "oa_contract": true,
+    "ob_contract": true,
+    "od_contract": true,
+    "ordered_all_repeats_match": true,
+    "concurrent_all_match": true,
+    "concurrent_ingest_first": 10,
+    "concurrent_execute_first": 0,
+    "concurrent_inconsistent": 0
+  }
+}

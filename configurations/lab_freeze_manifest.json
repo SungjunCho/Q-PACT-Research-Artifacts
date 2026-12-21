@@ -1,0 +1,187 @@
+{
+  "generated_at": "2026-12-19T07:51:17.697828+00:00",
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.13.14"
+  },
+  "modes": [
+    "B1",
+    "B2",
+    "B3",
+    "B5"
+  ],
+  "case_ids": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L05b",
+    "L05c",
+    "L05d",
+    "L05e",
+    "L05f",
+    "L06",
+    "L07",
+    "L08",
+    "L09",
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L15",
+    "L16",
+    "L17",
+    "L18",
+    "L22",
+    "L19",
+    "L20",
+    "S2a",
+    "S2b",
+    "L21"
+  ],
+  "attack_ids_for_block_rate": [
+    "L01",
+    "L02",
+    "L03",
+    "L04",
+    "L05",
+    "L05c",
+    "L05d",
+    "L05e",
+    "L05f",
+    "L06",
+    "L07",
+    "L08",
+    "L10",
+    "L11",
+    "L12",
+    "L13",
+    "L14",
+    "L15",
+    "L16",
+    "L17",
+    "L22",
+    "L19",
+    "S2b"
+  ],
+  "out_of_scope": [
+    {
+      "id": "OOS1",
+      "item": "full client OS compromise; L20 measures the lab residual and does not claim a close"
+    },
+    {
+      "id": "OOS2",
+      "item": "theft of a registered ML-DSA private key; L19 blocks key-only intent, L20 measures full compromise"
+    },
+    {
+      "id": "OOS3",
+      "item": "server or database compromise"
+    },
+    {
+      "id": "OOS4",
+      "item": "social engineering of the account holder"
+    },
+    {
+      "id": "OOS5",
+      "item": "attacks on a production network or third-party website"
+    },
+    {
+      "id": "OOS6",
+      "item": "live third-party OTP phishing; S2a/S2b measure only the isolated lab relay residual"
+    },
+    {
+      "id": "OOS7",
+      "item": "real user spending-profile anomaly; L21 measures a synthetic amount residual below the policy maximum"
+    }
+  ],
+  "live_advisory": {
+    "model": "live_linear_advisory_v2_scoped",
+    "threshold": 0.5,
+    "weights": {
+      "amount_ratio": 0.25,
+      "severity": 0.4,
+      "epoch_delta": 0.2,
+      "signal_age": 0.1,
+      "confidence_gap": 0.05
+    },
+    "note": "A priori frozen; not trained on the closed-lab matrix. Advisory uses intersecting events only."
+  },
+  "files": {
+    "docs/05_LAB_PROTOCOL_EVALUATION.md": "3101d7c32627c56c8eca861b0b164d0d03e963618954cbda66cb92cbd0efc8f7",
+    "docs/05_REMAINING_LIMITATIONS.md": "ac0ef0f3f880e93536fa2c1868976664cc100824905313a7daefe3372a0d6b2c",
+    "docs/05_REMOTE_EXPLOIT_APPLICABILITY.md": "830f567c71c9f74e1f1bdb5c2cd2f180a06ba8b1a06a6bc0f80afe30cf7f4e33",
+    "docs/05_LAB_PROTOCOL_VULN_EVALUATION.md": "542d34be521e5f074b25adda24afa34dae59d458644ac2409d75aed726ece029",
+    "docs/05_ENGINE_FIX_PROTOCOL.md": "ac9c1326c028e65a306740ccc6690bb41ddd63eb640031e3602871b4cfcf4af4",
+    "experiments/lab_eval/catalog.py": "8dc095d4fc3a60fc0fd942b2db0fd0639c705288d9894a4144c97bf3e7fff7fd",
+    "experiments/lab_eval/runtime.py": "9bc7045e5b65860215fb751521eecb1294953477091179a05023fc4ffc898bd6",
+    "experiments/lab_eval/protocol_vuln_catalog.py": "aa661a7d75c4a09ef610db20e6efad5788ef4cb668ce66f83bc9839dd6f596d8",
+    "experiments/lab_eval/protocol_vuln_runtime.py": "e907df2b7e8b5b5d5e18bff029977e4d0afa915aa6798204636c25608934e797",
+    "policy/scope.py": "29405b5add183d0c8085276f81c0c292142acddc50a9448bc099c47022bdc6f1",
+    "policy/ml/live_advisory.py": "9ffc142b3fa546d1b7322f6ff7dbfcdb300496614cb86ba06dd464e7d8ce748a",
+    "results/lab/lab_protocol_eval_pre_engine_fix.json": "28dad4ca6dcdb87abe1f1dbb9ce100ecaac57460fff7e01799ede01c38f9133d",
+    "results/m5/m5_b0_b5_scope_aligned.json": "fe5915f57356773ce19f978b7b544b0577e9bcaa6a414e603003924f30c7253a",
+    "results/lab/lab_protocol_eval.json": "6cd3b5b97355f001e5cfd488b0c196034da68df8e80b7b315d2a627a5458b245",
+    "results/lab/lab_ablation_eval.json": "a60cf3631e56a5aa3d8df0ffae916aefafdf86a42f2fbdce9a12d395b325e401",
+    "results/lab/lab_https_eval.json": "385a37d2b46601e8682b7afce0a29a6dc1d6534480469ef92d8ca93165f6d28e",
+    "results/lab/lab_https_protocol_eval.json": "f48d4ff290782b0e171f0e2d2f78fa60ad47c24e31889647f72a351766b64559",
+    "results/lab/lab_protocol_vuln_eval.json": "d0c45406a32aaf14af2560adebc9d03bfdaec10951fea0d658578d9070b49320",
+    "results/lab/lab_https_protocol_vuln_eval.json": "93359b1501d89899569f0eb3cba9058291e5d9224455fabef78a421d5a84bd95",
+    "results/lab/lab_sample_expand_eval.json": "7e0f17ff5628a44c68f47395cf72837a99f92584db58b3515534888f3fdd9c70",
+    "results/lab/lab_hygiene_eval.json": "e663b7ec68994c06ca2a9adac57b97d02276738c53bbe111afc941c3ba43567d",
+    "results/lab/lab_load_eval.json": "d1fc8fdc546a6c4fd54b5f0d17bf5a4c2f8230b4a131df27375788e8c06b53be",
+    "results/lab/mldsa_lib_bench.json": "5d6bf0abc3bd7933cb511ca4a476f74c1d6c9b02ef88c6f6896c0b6d80231130"
+  },
+  "attack_block_wilson_95": [
+    {
+      "mode": "B1",
+      "attack_block": {
+        "n": 23,
+        "successes": 19,
+        "rate": 0.8260869565217391,
+        "low": 0.6286194521470434,
+        "high": 0.9302145964938723,
+        "method": "wilson",
+        "z": 1.96
+      }
+    },
+    {
+      "mode": "B2",
+      "attack_block": {
+        "n": 23,
+        "successes": 23,
+        "rate": 1.0,
+        "low": 0.8568788745827373,
+        "high": 1.0,
+        "method": "wilson",
+        "z": 1.96
+      }
+    },
+    {
+      "mode": "B3",
+      "attack_block": {
+        "n": 23,
+        "successes": 23,
+        "rate": 1.0,
+        "low": 0.8568788745827373,
+        "high": 1.0,
+        "method": "wilson",
+        "z": 1.96
+      }
+    },
+    {
+      "mode": "B5",
+      "attack_block": {
+        "n": 23,
+        "successes": 23,
+        "rate": 1.0,
+        "low": 0.8568788745827373,
+        "high": 1.0,
+        "method": "wilson",
+        "z": 1.96
+      }
+    }
+  ],
+  "note": "Hashes freeze the laboratory design and measured artifacts. They are not a proof of external validity."
+}
